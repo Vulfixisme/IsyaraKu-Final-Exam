@@ -7,6 +7,7 @@
 | **Tema** | Technology (data gambar) |
 | **Dataset** | [BISINDO Indonesian Sign Language: Alphabet Image Data](https://doi.org/10.17632/ywnjpbcz8m.1), Samuel Ady Sanjaya, Mendeley Data V1, CC BY 4.0 |
 | **Repo** | https://github.com/Vulfixisme/IsyaraKu-Final-Exam |
+| **Demo** | https://isyaraku.cgk.apps.skalo.cloud |
 
 Final Exam Praktikum Machine Learning, Laboratorium Informatika, Universitas Muhammadiyah Malang.
 
@@ -36,11 +37,13 @@ Pelanggan Tuli yang memesan di kafe sering harus menulis atau menunjuk menu, kar
 | Test | 7 | 650 | Tidak ada | 650 |
 | **Total** | **43** | **4.582** | **13.168** | **17.750** |
 
-Dataset berisi 4.767 foto. Sebanyak 185 foto dilewati karena MediaPipe tidak menemukan tangan di dalamnya.
+Dataset berisi 4.767 foto dalam **26 kelas**, satu kelas untuk setiap huruf A sampai Z. Setiap huruf punya 180 sampai 184 foto. Sebanyak 185 foto dilewati karena MediaPipe tidak menemukan tangan di dalamnya.
+
+**Kenapa jumlahnya cukup?** Modul meminta 5.000 gambar, tetapi membolehkan minimal 3.000 kalau dataset yang lebih besar tidak ditemukan. Modul juga membolehkan augmentasi sampai 1:4. Karena itu setiap foto train dibuatkan 4 versi baru, dan jumlah gambar yang dipakai naik dari 4.582 menjadi 17.750.
 
 - **Pembagian per HP.** Semua foto dari satu HP masuk ke satu bagian saja, supaya model diuji dengan tangan dan latar yang belum pernah dilihatnya.
 - **Crop.** MediaPipe mencari sampai dua tangan. Gabungan areanya dibuat persegi, diberi margin 25%, lalu diperkecil ke 224 × 224.
-- **Augmentasi 1:4, hanya untuk train.** Validation dan test seluruhnya foto asli. Saat training, foto train juga diubah acak di setiap epoch tanpa menambah jumlah file. Zoom, geser, rotasi ±15°, kecerahan, dan kontras. Flip horizontal tidak dipakai, karena menukar tangan kiri dan kanan bisa mengubah isyarat.
+- **Augmentasi 1:4, hanya untuk train.** Satu foto asli menghasilkan 4 foto baru dengan zoom, geser, rotasi sampai 15°, kecerahan, dan kontras yang acak. Validation dan test seluruhnya foto asli. Saat training, foto train juga diubah acak di setiap epoch tanpa menambah jumlah file. Flip horizontal tidak dipakai, karena menukar tangan kiri dan kanan bisa mengubah isyarat.
 
 ### Tahapan pembuatan
 
@@ -62,16 +65,43 @@ Tahap 2 sampai 7 dikerjakan dua kali. Setelah versi pertama selesai, deteksi tan
 
 ## 2. Installation Steps
 
-Yang dibutuhkan: Python 3.10 sampai 3.12, Git, Google Chrome, webcam, dan internet (untuk memuat TensorFlow.js dan MediaPipe).
+Yang dibutuhkan: Python, Google Chrome, webcam, dan internet (untuk memuat TensorFlow.js dan MediaPipe).
+
+### Menyalin proyek
+1. **Ambil kodenya.** Pilih salah satu:
+   - Dengan Git: `git clone https://github.com/Vulfixisme/IsyaraKu-Final-Exam.git`
+   - Tanpa Git: di halaman repo, tekan **Code**, lalu **Download ZIP**, kemudian ekstrak. Nama foldernya menjadi `IsyaraKu-Final-Exam-main`.
+   - Untuk punya salinan di akun GitHub sendiri: tekan **Fork**, lalu clone repo hasil fork.
+2. **Jalankan webnya** seperti di bagian berikutnya. Ketiga model sudah ada di `web/model/`, jadi tidak perlu melatih ulang.
+3. **Ganti isinya** kalau perlu:
+
+   | Yang diganti | Berkas |
+   |---|---|
+   | Menu, harga, combo, dan potongan | `web/data/menu.json` |
+   | Kalimat siap ucap dan jawaban kasir | `web/js/kalimat.js` |
+   | Warna | `web/css/style.css`, bagian `:root` |
+   | Model | `web/model/`, petunjuknya di [web/model/README.md](web/model/README.md) |
+
+4. **Pasang online.** Hubungkan repo ke layanan yang membaca `Dockerfile` (port 80), seperti Skalo.id, atau unggah isi folder `web/` ke hosting statis. Alamatnya harus HTTPS, karena browser hanya mengizinkan kamera di HTTPS atau `localhost`.
+5. **Cantumkan sumbernya.** Sertakan berkas [LICENSE](LICENSE) dan sumber dataset (CC BY 4.0). Ganti nama, logo, dan menu Kafe Rumah Ibu, karena tidak termasuk lisensi MIT.
+
+Dataset dan model Keras tidak ada di repo. Keduanya hanya dibutuhkan untuk melatih ulang.
 
 ### Menjalankan web
+**Cara cepat**, tanpa memasang pustaka apa pun:
 ```bash
-git clone https://github.com/Vulfixisme/IsyaraKu-Final-Exam.git
+cd IsyaraKu-Final-Exam
+python -m http.server 8000 --directory web
+```
+
+**Cara lengkap**, kalau juga mau memeriksa dataset atau melatih ulang model. Pakai Python 3.10 sampai 3.12. `pdm install` mengunduh TensorFlow, jadi butuh waktu:
+```bash
 cd IsyaraKu-Final-Exam
 pip install pdm
 pdm install
 pdm run web
 ```
+
 Buka `http://localhost:8000` di Chrome, pilih **Kasir** atau **Belajar**, tekan **Mulai kamera**, lalu izinkan kamera. Tombol **Balas dengan suara** juga meminta izin mikrofon.
 
 ### Cara pemakaian
@@ -226,6 +256,43 @@ Kalau tangan kedua tidak terdeteksi, sebagian isyarat terpotong dari gambar. Kes
 - Kesalahannya paling merata. Tidak ada pasangan huruf yang tertukar lebih dari dua kali.
 - M dan N paling jarang tertukar: 4 kali, sedangkan di CNN dan MobileNetV2 masing-masing 8 kali.
 
+### Akurasi per huruf (650 foto test)
+Angkanya adalah jumlah foto yang ditebak benar, lalu persentasenya dari semua foto test huruf itu (sama dengan recall). Angka tebal berarti di bawah 80%. Kolom terakhir berisi tebakan yang salah dari ketiga model, dengan jumlahnya kalau lebih dari sekali.
+
+| Huruf | Foto test | CNN custom | MobileNetV2 | EfficientNetB0 | Salah terbaca sebagai |
+|---|---|---|---|---|---|
+| A | 22 | 19 (86%) | 20 (91%) | 20 (91%) | D (4), C, L, Z |
+| B | 26 | 23 (88%) | 24 (92%) | 25 (96%) | E (3), F, S, Z |
+| C | 24 | 24 (100%) | 24 (100%) | 24 (100%) | Tidak ada |
+| D | 22 | 21 (95%) | 19 (86%) | 20 (91%) | P (4), A (2) |
+| E | 24 | 21 (88%) | 24 (100%) | 23 (96%) | C (2), B, Z |
+| F | 23 | 21 (91%) | 23 (100%) | 22 (96%) | T (3) |
+| G | 27 | 25 (93%) | 26 (96%) | 27 (100%) | J, S, Z |
+| H | 23 | 22 (96%) | 21 (91%) | 21 (91%) | F (2), A, B, P |
+| I | 26 | 22 (85%) | 26 (100%) | 26 (100%) | J (2), G, Z |
+| J | 25 | 24 (96%) | 24 (96%) | 24 (96%) | G, I, R |
+| K | 25 | 25 (100%) | 25 (100%) | 25 (100%) | Tidak ada |
+| L | 26 | 23 (88%) | 24 (92%) | 25 (96%) | Y (4), U, Z |
+| M | 26 | 21 (81%) | 24 (92%) | 24 (92%) | N (8), I |
+| N | 26 | **20 (77%)** | **20 (77%)** | 24 (92%) | M (12), E, Z |
+| O | 27 | 26 (96%) | 26 (96%) | 26 (96%) | E (2), N |
+| P | 25 | 20 (80%) | 23 (92%) | 22 (88%) | D (5), T (2), C, F, Z |
+| Q | 26 | 23 (88%) | 25 (96%) | 26 (100%) | B, O, P, S |
+| R | 27 | **21 (78%)** | 24 (89%) | 25 (93%) | L (5), O (4), U, Z |
+| S | 27 | 24 (89%) | 25 (93%) | 24 (89%) | C (5), K, Q, R |
+| T | 24 | 24 (100%) | 24 (100%) | 24 (100%) | Tidak ada |
+| U | 26 | 22 (85%) | 26 (100%) | 25 (96%) | I (2), K, L, V |
+| V | 24 | 23 (96%) | 24 (100%) | 23 (96%) | U, Y |
+| W | 22 | 21 (95%) | 22 (100%) | 22 (100%) | H |
+| X | 24 | 24 (100%) | 24 (100%) | 23 (96%) | Y |
+| Y | 27 | **18 (67%)** | 22 (81%) | 24 (89%) | L (4), K (3), V (3), dan 6 huruf lain |
+| Z | 26 | 24 (92%) | 26 (100%) | 26 (100%) | B, J |
+
+- **Cara membaca:** dari 26 foto N, CNN dan MobileNetV2 masing-masing benar 20, dan EfficientNetB0 benar 24. Tebakan yang salah paling sering M, 12 kali.
+- **Selalu benar di ketiga model:** C, K, dan T.
+- **Terendah di tiap model:** Y di CNN (67%), N di MobileNetV2 (77%), dan P di EfficientNetB0 (88%).
+- **Bedanya dengan F1:** akurasi per huruf hanya melihat foto huruf itu sendiri. F1 juga turun kalau huruf lain terbaca sebagai huruf itu. Contohnya C, yang selalu benar, tetapi S kadang ikut terbaca C.
+
 ### Huruf yang sering tertukar
 
 | Huruf asli | Terbaca | CNN | MobileNetV2 | EfficientNetB0 | Dugaan penyebab |
@@ -265,7 +332,7 @@ Grad-CAM mewarnai area yang paling memengaruhi tebakan. Merah berarti paling ber
 **Yang sama di ketiga model**
 - Pada tebakan yang benar, model melihat tangan, bukan latar. Pada C dan U, ruang di dalam lengkungan tangan ikut menyala.
 - M dan N tertukar walaupun model melihat tempat yang benar.
-- Yakin belum tentu benar. Tebakan M dan N yang salah tadi punya keyakinan 66% sampai 87%. Persentase di web adalah tingkat keyakinan model.
+- Yakin belum tentu benar. Tebakan M dan N yang salah tadi punya keyakinan 66% sampai 87%. Persentase di web adalah tingkat keyakinan model. Tebakan yang benar biasanya berhenti di sekitar 90%, karena training memakai label smoothing 0,1 yang menargetkan 90%, bukan 100%.
 
 ### Uji webcam: sebelum dan sesudah wajah ditutup
 Foto training tidak berisi wajah. Di webcam, wajah pengguna sering masuk ke crop dan mengacaukan tebakan. Setelah penyebab ini ditemukan, web menutup wajah dengan warna abu-abu dan tidak membacanya sebagai tangan.
@@ -321,7 +388,14 @@ Uji ketiga memakai ketiga model sekaligus pada 25 percobaan. EfficientNetB0 bena
 
 **https://isyaraku.cgk.apps.skalo.cloud**
 
-Pakai Google Chrome, izinkan kamera, dan pastikan tangan terlihat utuh di gambar. Saat **Mulai kamera** ditekan pertama kali, browser mengunduh model sekitar 16 MB, jadi tunggu sebentar.
+| Halaman | Link |
+|---|---|
+| Beranda | https://isyaraku.cgk.apps.skalo.cloud |
+| Kasir | https://isyaraku.cgk.apps.skalo.cloud/kasir.html |
+| Belajar | https://isyaraku.cgk.apps.skalo.cloud/belajar.html |
+| Tentang | https://isyaraku.cgk.apps.skalo.cloud/tentang.html |
+
+Pakai Google Chrome, izinkan kamera, dan pastikan tangan terlihat utuh di gambar. Saat **Mulai kamera** ditekan pertama kali, browser mengunduh model sekitar 16 MB, jadi tunggu 20 sampai 30 detik.
 
 ## Catatan
 
@@ -339,20 +413,25 @@ Pakai Google Chrome, izinkan kamera, dan pastikan tangan terlihat utuh di gambar
 
 ### Keterbatasan web
 - **Jumlah porsi belum bisa diisyaratkan.** Setiap menu masuk dengan jumlah 1, lalu kasir mengubahnya dengan tombol **+** dan **−**.
-- **Web baru mengenal huruf, belum isyarat kata.** Percakapan BISINDO memakai isyarat kata, jadi mengeja lebih lambat. Setiap huruf perlu ditahan 1 detik.
+- **Web baru mengenal huruf, belum isyarat kata.** Percakapan BISINDO memakai isyarat kata, jadi mengeja lebih lambat.
 - **Satu huruf yang salah membuat menu tidak ditemukan.** Pelanggan perlu menekan **Hapus**, lalu mengulang huruf itu.
 - **Layar masih perlu disentuh** untuk menambah menu, memilih jenisnya, dan mengirim pesanan.
-- **Angka hanya terbaca setelah `COMBO` atau `PAKET`, dari 1 sampai 4.** Satu jari bentuknya sama dengan I, dan dua jari sama dengan V.
+- **Angka hanya terbaca setelah `COMBO` atau `PAKET`, dari 1 sampai 4.** Huruf I juga mengangkat satu jari dan V dua jari. Karena itu web baru menghitung jari setelah salah satu kata itu dieja.
 - **Layar kasir harus dibuka di browser yang sama.** Belum bisa di HP atau komputer lain.
 - **Pesanan tidak disimpan.** Datanya hilang setelah **Pesanan baru** ditekan atau halaman ditutup. Web belum terhubung ke pembayaran.
 
 ### Keterbatasan penelitian
+- **Beberapa huruf masih sulit dibaca lewat webcam.** Angka R, I, J, G, dan X berasal dari [84 foto webcam](reports/simulasi_webcam.csv) yang wajahnya ditutup, 3 foto per huruf.
+  - **R paling sulit.** EfficientNetB0 dan MobileNetV2 salah di ketiga fotonya, CNN benar satu. Hasilnya terbaca G, Q, atau I. Di dataset, telunjuk R ada yang lurus dan ada yang melengkung.
+  - **I dan J mirip.** Keduanya hanya mengangkat kelingking. Bedanya arah: I tegak, J mendatar atau miring ke bawah. Setiap model salah di satu foto J, yang terbaca I atau U. CNN juga membaca dua foto I sebagai U.
+  - **G dan X belum stabil.** G kadang terbaca Q, I, atau J. X kadang terbaca K, G, atau C.
+  - **M dan N paling sering tertukar** di foto test, karena bedanya hanya satu jari yang menempel di telapak.
+- **Prediksi kurang yakin kalau wajah ikut masuk gambar.** Foto training tidak berisi wajah, jadi model tidak pernah mempelajarinya. Karena itu web menutup wajah dengan warna abu-abu sebelum gambar dibaca. Pada 84 foto webcam yang sama, keyakinan rata-rata EfficientNetB0 naik dari 45% menjadi 79%. Modelnya sendiri tetap belum mengenal wajah, dan jari yang berada di depan wajah bisa ikut tertutup. Cara memperbaikinya: melatih ulang model dengan foto yang memuat wajah.
+- **Satu huruf butuh sekitar 2 sampai 3 detik.** Isyarat ditahan 1 detik supaya tidak salah baca, sisanya untuk mengganti bentuk tangan. Menu empat huruf seperti LEVI butuh sekitar 8 sampai 12 detik.
 - **Uji webcam baru melibatkan satu orang**, di satu tempat, dengan cahaya biasa. Web belum dicoba oleh pelanggan Tuli.
 - **Bentuk isyarat BISINDO bisa berbeda antar daerah.** Model hanya belajar dari bentuk huruf di dataset ini.
 - **Model lebih sering salah pada gambar yang buram atau berbintik**, misalnya di ruangan gelap.
 - **Satu HP dianggap satu orang**, karena dataset tidak mencatat identitas pemotret. Samsung A21S (validation) dan A23 (test) kemungkinan milik orang yang sama.
-- **Sebagian foto Vivo V23 memakai jepretan yang sama dengan latar diganti.** HP ini menyumbang 104 dari 650 foto test, jadi akurasi test bisa sedikit terlalu tinggi.
-- **Akurasi test hanya menghitung foto yang tangannya terdeteksi.** Sebanyak 51 dari 701 foto test dilewati.
 - **Model hanya membaca isyarat diam.** J dan Z yang memakai gerakan dikenali dari satu posisi saja.
 
 ## Referensi
