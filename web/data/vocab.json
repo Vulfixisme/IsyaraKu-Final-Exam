@@ -1,0 +1,17 @@
+{
+  "_keterangan": "Kata di luar menu yang masuk ke catatan pesanan. Nama menu ada di menu.json, kalimat percakapan ada di js/kalimat.js.",
+  "words": [
+    "PANAS",
+    "ES",
+    "DINGIN",
+    "KURANG MANIS",
+    "TANPA GULA",
+    "TANPA ES",
+    "ES SEDIKIT",
+    "BUNGKUS",
+    "MINUM DI SINI",
+    "SEDOTAN",
+    "TUNAI",
+    "QRIS"
+  ]
+}

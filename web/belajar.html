@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar | IsyaraKu</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+</head>
+<body class="belajar-page camera-page">
+  <nav class="topbar" aria-label="Halaman">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="44" height="44"> <span>IsyaraKu <small>Kafe Rumah Ibu</small></span></a>
+    <a href="index.html">Beranda</a>
+    <a href="kasir.html">Kasir</a>
+    <a href="belajar.html" aria-current="page">Belajar</a>
+    <a href="tentang.html">Tentang</a>
+  </nav>
+  <main>
+    <section class="camera-panel" aria-label="Kamera">
+      <div class="camera">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <canvas id="crop" class="crop" width="224" height="224" title="Gambar yang dibaca model" hidden></canvas>
+        <button id="btn-start" type="button" class="btn">Mulai kamera</button>
+      </div>
+      <!-- Lingkaran huruf. #hold-progress adalah cincin yang terisi selama isyarat ditahan. -->
+      <div class="reading">
+        <div id="hold-progress"></div>
+        <span id="letter" class="letter"></span>
+      </div>
+      <ol id="top3" class="top3" aria-label="Tiga tebakan teratas"></ol>
+      <p id="result" class="result" aria-live="polite"></p>
+    </section>
+
+    <section class="lesson-panel" aria-labelledby="h-target">
+      <h1 id="h-target">Tirukan huruf <span id="target"></span></h1>
+      <img id="example" class="example" src="assets/huruf/A.jpg" alt="Contoh isyarat huruf A">
+      <!-- Satu-satunya petunjuk di halaman. Teks ini diganti showGuide() begitu belajar.js berjalan. -->
+      <p id="guide" class="guide" role="status">Halaman sedang dimuat, muat ulang kalau tidak berubah.</p>
+      <div class="actions">
+        <button id="btn-next" type="button" class="btn">Huruf berikutnya</button>
+      </div>
+    </section>
+
+    <section class="letters-panel" aria-labelledby="letters-title">
+      <h2 id="letters-title">Sudah tepat: 0 dari 26</h2>
+      <button id="btn-relearn" type="button" class="btn" hidden>Mulai dari awal</button>
+      <details class="settings">
+        <summary>Pengaturan kamera</summary>
+        <div>
+          <label>Model <select id="model"></select></label>
+          <label class="check"><input id="face-cover" type="checkbox" checked> Tutup wajah di gambar yang dibaca model</label>
+          <p>Status: <span id="status">kamera belum menyala</span></p>
+          <p>Bacaan: <span id="hand-hint">belum ada</span></p>
+          <p>Kecepatan baca: <span id="fps">belum ada</span></p>
+        </div>
+      </details>
+      <div id="letters" class="letters"></div>
+    </section>
+
+    <footer class="footer">
+      <p>Dibuat oleh Vulfix</p>
+      <p>Foto tangan: Samuel Ady Sanjaya, <a href="https://doi.org/10.17632/ywnjpbcz8m.1">BISINDO Alphabet Image Data</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, dipotong</p>
+    </footer>
+  </main>
+  <script type="module" src="js/belajar.js"></script>
+</body>
+</html>

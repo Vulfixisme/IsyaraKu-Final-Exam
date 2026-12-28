@@ -1,0 +1,20 @@
+{
+  "mobilenet_tahap1": 17.0,
+  "mobilenet": 36.7,
+  "efficientnet_tahap1": 4.6,
+  "efficientnet": 9.0,
+  "cnn": 50.6,
+  "cnn_finetune": 15.7,
+  "p1_efficientnet_tahap1": 2.1,
+  "p1_efficientnet": 5.9,
+  "p1_mobilenet_tahap1": 1.6,
+  "p1_mobilenet": 5.8,
+  "p1_cnn": 42.4,
+  "p2_efficientnet_tahap1": 6.7,
+  "p2_efficientnet": 18.3,
+  "p2_mobilenet_tahap1": 5.0,
+  "p2_mobilenet": 16.5,
+  "p2_cnn": 130.2,
+  "p1_landmark": 0.6,
+  "p2_landmark": 1.7
+}

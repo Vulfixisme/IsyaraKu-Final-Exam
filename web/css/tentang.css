@@ -1,0 +1,63 @@
+/* Halaman Tentang: judul bagian di kiri, isinya di kanan. Warna, huruf, dan navigasi ada di style.css. */
+.about-intro { --gray: #fff; padding: 20px var(--side) 32px; border-bottom-right-radius: 72px; background: var(--accent); color: #fff; }
+.about-intro h1 { font-size: clamp(36px, 4.7vw, 64px); text-wrap: balance; }
+.about-intro p { max-width: 34em; margin: 12px 0; font-size: 20px; }
+.contents { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.contents a { display: flex; align-items: center; min-height: 44px; }
+
+.about-page section { padding: 48px var(--side) 0; }
+.about-page h2 { margin-bottom: 16px; font-size: 32px; line-height: 1.1; }
+.about-page h3 { margin: 0 0 8px; font-size: 20px; }
+.about-page p + h3, .about-page ol + h3 { margin-top: 24px; }
+.about-page :is(ol, ul) { margin: 0; padding-left: 1.3em; }
+.about-page li { max-width: 42em; margin-bottom: 8px; }
+.about-page li::marker { font-weight: 700; }
+.about-page .footer { padding-top: 48px; }
+.halves { display: grid; gap: 32px 48px; }
+.stages b { display: block; }
+
+/* Grafik. Train cokelat, validation hitam. */
+.chart-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 32px; margin-bottom: 12px; }
+.chart-bar [aria-pressed="true"] { font-weight: 700; text-decoration-thickness: 3px; }
+.legend { display: flex; flex-wrap: wrap; gap: 0 20px; font-size: 16px; }
+.legend span::before { content: ""; display: inline-block; width: 22px; margin-right: 8px; border-top: 3px solid var(--accent); vertical-align: middle; }
+.legend .val::before { border-color: var(--black); }
+.legend .tune::before { width: 0; height: 18px; border: 0; border-left: 2px dashed var(--gray); }
+.charts { display: grid; gap: 28px 24px; margin-bottom: 24px; }
+.charts figure { min-width: 0; margin: 0; }
+.charts h3 { margin: 0; }
+.charts p { min-height: 2.6em; font-size: 16px; font-variant-numeric: tabular-nums; white-space: pre-line; }
+.charts svg { display: block; width: 100%; touch-action: pan-y; }
+.charts text { fill: var(--gray); font-size: 14px; }
+.charts line { stroke: #ddd; }
+.charts .tune { stroke: var(--gray); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.charts .cursor { stroke: var(--gray); }
+.charts polyline { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.charts polyline.train { stroke: var(--accent); }
+.charts polyline.val { stroke: var(--black); }
+.charts circle { stroke: #fff; stroke-width: 2; }
+.charts circle.train { fill: var(--accent); }
+.charts circle.val { fill: var(--black); }
+
+.results { width: 100%; margin-bottom: 24px; border-spacing: 0; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.results :is(th, td) { padding: 7px 0 7px 10px; font-weight: 400; text-align: right; vertical-align: baseline; }
+.results :is(tr > :first-child) { width: 34%; padding-left: 0; text-align: left; }
+.results thead th, .results .main > * { font-weight: 700; }
+.results .main td { font-size: clamp(20px, 5.6vw, 40px); line-height: 1.1; }
+
+.heatmaps { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; margin-top: 16px; }
+.heatmaps figure { margin: 0; }
+.heatmaps img { display: block; width: 100%; height: auto; margin-bottom: 8px; }
+.heatmaps b { display: block; }
+
+@media (min-width: 700px) {
+  .halves { grid-template-columns: 1fr 1fr; }
+  .stages { columns: 2; column-gap: 48px; }
+  .stages li { break-inside: avoid; }
+  .charts { grid-template-columns: repeat(3, 1fr); }
+  .heatmaps { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 1000px) {
+  .about-intro { padding-bottom: 40px; border-bottom-right-radius: 120px; }
+  .about-page section { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 40px; padding-top: 72px; }
+}

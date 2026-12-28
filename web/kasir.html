@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kasir | IsyaraKu</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <!-- Quicksand hanya untuk angka harga (.price dan dd). Isinya cuma huruf yang dipakai harga. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@700&amp;text=Rp.%E2%88%920123456789&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/kasir.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+</head>
+<body class="kasir-page camera-page">
+  <nav class="topbar" aria-label="Halaman">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="44" height="44"> <span>IsyaraKu <small>Kafe Rumah Ibu</small></span></a>
+    <a href="index.html">Beranda</a>
+    <a href="kasir.html" aria-current="page">Kasir</a>
+    <a href="belajar.html">Belajar</a>
+    <a href="tentang.html">Tentang</a>
+  </nav>
+  <main>
+    <h1 class="sr-only">Pesan dengan isyarat</h1>
+    <!-- Hanya untuk pembaca layar. Di layar, langkahnya ditulis di petunjuk (#camera-hint). -->
+    <ol id="steps" class="sr-only">
+      <li>Isyaratkan</li><li>Pilih menu</li><li>Cek dan kirim pesanan</li><li>Baca balasan</li>
+    </ol>
+
+    <section class="camera-panel" aria-label="Kamera">
+      <div class="camera">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <canvas id="crop" class="crop" width="224" height="224" title="Gambar yang dibaca model" hidden></canvas>
+        <button id="btn-start" type="button" class="btn">Mulai kamera</button>
+      </div>
+      <!-- Lingkaran huruf. #hold-progress adalah cincin yang terisi selama isyarat ditahan. -->
+      <div class="reading">
+        <div id="hold-progress"></div>
+        <span id="letter" class="letter"></span>
+      </div>
+      <!-- Subtitle: isyarat dan ucapan pelanggan paling bawah, balasan kasir di atasnya. -->
+      <div class="subtitles">
+        <p id="spoken" class="spoken"></p>
+        <h2 class="sr-only">Balasan kasir</h2>
+        <p id="reply" class="reply" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="spell-panel" aria-labelledby="h-text">
+      <h2 id="h-text" class="sr-only">Ejaan</h2>
+      <!-- Satu-satunya petunjuk di halaman. Teks ini diganti showGuide() begitu kasir.js berjalan. -->
+      <p id="camera-hint" class="guide" role="status" tabindex="-1">Halaman sedang dimuat, muat ulang kalau tidak berubah.</p>
+      <p id="spelling" class="spelling" aria-hidden="true"></p>
+      <p id="suggestion-hint" class="sr-only" aria-live="polite"></p>
+      <div id="suggestions" class="suggestions"></div>
+      <div class="actions">
+        <!-- Baru tampil setelah ada huruf, lihat showActions() di kasir.js. -->
+        <button id="btn-delete" type="button" class="btn" hidden>Hapus</button>
+        <button id="btn-space" type="button" class="btn" hidden>Spasi</button>
+        <button id="btn-repeat" type="button" class="btn" hidden>Ulangi suara</button>
+      </div>
+    </section>
+
+    <section class="order-panel" aria-labelledby="h-order">
+      <h2 id="h-order">Pesanan</h2>
+      <p id="order-empty">Belum ada pesanan</p>
+      <ul id="order-lines" class="order-lines"></ul>
+      <p id="order-note" class="order-note" hidden>Catatan: <strong id="order-note-text"></strong>
+        <button id="btn-clear-note" type="button" class="btn">Hapus catatan</button></p>
+      <p id="sign-badge" hidden></p>
+      <dl class="totals">
+        <div><dt>Subtotal</dt><dd id="subtotal"></dd></div>
+        <div id="discount-row" hidden><dt>Potongan isyarat 5%</dt><dd id="discount"></dd></div>
+      </dl>
+      <!-- Di HP bagian ini menempel di bawah layar, jadi total dan jumlah item selalu terlihat. -->
+      <div class="pay">
+        <p id="order-warning" class="warning" role="alert"></p>
+        <dl class="total"><dt>Total <span id="item-count"></span></dt><dd id="total"></dd></dl>
+        <button id="btn-send" type="button" class="btn">Kirim pesanan</button>
+        <button id="btn-new" type="button" class="btn" hidden>Pesanan baru</button>
+      </div>
+      <p class="note">Harga contoh, belum termasuk PPN.</p>
+    </section>
+
+    <section class="cashier-panel" aria-labelledby="h-cashier">
+      <h2 id="h-cashier">Untuk kasir</h2>
+      <p id="cashier-connected" class="note" hidden>Kasir membalas dari layar kedua.</p>
+      <p id="voice-warning" class="note" hidden>Suara Indonesia belum terpasang.</p>
+      <button id="btn-second-screen" type="button" class="btn">Buka layar kasir</button>
+      <details class="settings">
+        <summary>Pengaturan kamera</summary>
+        <div>
+          <label>Model <select id="model"></select></label>
+          <p>Status: <span id="status">kamera belum menyala</span></p>
+          <p>Bacaan: <span id="confidence">belum ada</span> <span id="hand-hint"></span></p>
+          <p>Wajah: tidak ikut dibaca model</p>
+          <p>Kecepatan baca: <span id="fps">belum ada</span></p>
+        </div>
+      </details>
+      <div id="reply-controls"></div>
+      <button id="btn-quick" type="button" class="btn" popovertarget="quick-replies">Balasan cepat</button>
+      <button id="btn-discount" type="button" class="btn" hidden>Beri potongan 5%</button>
+    </section>
+
+    <section class="package-panel" aria-labelledby="h-package">
+      <!-- Dipilih dengan mengeja COMBO atau PAKET lalu mengangkat jari, atau dengan menekan barisnya. -->
+      <h2 id="h-package">Paket combo</h2>
+      <div id="packages"></div>
+    </section>
+  </main>
+  <script type="module" src="js/kasir.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pdm-python
+.pdm-build/
+.ipynb_checkpoints/
+
+# Dataset (terlalu besar untuk GitHub; jelaskan cara unduh di README)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Model hasil training (besar). Model TF.js di web/model/ TETAP di-commit untuk deploy.
+models/*.keras
+models/*.h5
+models/*.task
+models/*_savedmodel/
+models/backup_*/
+
+# Lain-lain
+.DS_Store
+Thumbs.db
+.vscode/
+.env
+
+# Cadangan versi 1, terlalu besar untuk Git
+backup_v1/
+# Dataset tambahan (Mendeley), diunduh terpisah
+data/extra/
+# Foto isyarat dari webcam, berisi gambar orang
+data/webcam/
+# Hasil uji webcam, bisa memuat wajah. Diabaikan di folder mana pun
+uji_webcam*/

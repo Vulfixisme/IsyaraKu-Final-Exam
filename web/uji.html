@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uji webcam | IsyaraKu</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+</head>
+<body class="belajar-page camera-page">
+  <nav class="topbar" aria-label="Halaman">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="44" height="44"> <span>IsyaraKu <small>Kafe Rumah Ibu</small></span></a>
+    <a href="index.html">Beranda</a>
+    <a href="kasir.html">Kasir</a>
+    <a href="belajar.html">Belajar</a>
+    <a href="tentang.html">Tentang</a>
+  </nav>
+  <!-- Halaman untuk pemilik proyek, dibuka lewat pdm run uji. Tidak ditautkan dari menu. -->
+  <main>
+    <section class="camera-panel" aria-label="Kamera">
+      <div class="camera">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <canvas id="crop" class="crop" width="224" height="224" title="Gambar yang dibaca model" hidden></canvas>
+        <button id="btn-start" type="button" class="btn">Mulai kamera</button>
+      </div>
+      <!-- Lingkaran huruf. #hold-progress adalah cincin yang terisi selama isyarat ditahan. -->
+      <div class="reading">
+        <div id="hold-progress"></div>
+        <span id="letter" class="letter"></span>
+      </div>
+      <ol id="top3" class="top3" aria-label="Tiga tebakan teratas"></ol>
+      <p id="result" class="result" aria-live="polite"></p>
+    </section>
+
+    <section class="lesson-panel" aria-labelledby="h-target">
+      <h1 id="h-target">Tirukan huruf <span id="target"></span></h1>
+      <img id="example" class="example" src="assets/huruf/A.jpg" alt="Contoh isyarat huruf A">
+      <!-- Satu-satunya petunjuk di halaman. Teks ini diganti showGuide() begitu halaman-uji.js berjalan. -->
+      <p id="guide" class="guide" role="status">Halaman sedang dimuat, muat ulang kalau tidak berubah.</p>
+      <div class="actions">
+        <button id="btn-test" type="button" class="btn" disabled>Mulai uji</button>
+        <button id="btn-retry" type="button" class="btn">Ulangi</button>
+      </div>
+      <p id="save-status" class="save-status" role="status"></p>
+    </section>
+
+    <section class="letters-panel" aria-labelledby="letters-title">
+      <h2 id="letters-title">Sudah diuji: 0 dari 26</h2>
+      <details class="settings">
+        <summary>Pengaturan kamera</summary>
+        <div>
+          <label>Model <select id="model"></select></label>
+          <label class="check"><input id="face-cover" type="checkbox" checked> Tutup wajah di gambar yang dibaca model</label>
+          <p>Status: <span id="status">kamera belum menyala</span></p>
+          <p>Bacaan: <span id="hand-hint">belum ada</span></p>
+          <p>Kecepatan baca: <span id="fps">belum ada</span></p>
+        </div>
+      </details>
+      <div id="letters" class="letters"></div>
+    </section>
+
+    <section id="test-panel" class="test-panel" aria-labelledby="h-test">
+      <h2 id="h-test">Uji webcam</h2>
+      <p>Setiap huruf memberi 5 detik untuk bersiap dan 3 detik untuk menahan isyarat, lalu lanjut sendiri. Gambar dan hasilnya hanya tersimpan di laptop ini.</p>
+      <div class="test-options">
+        <label>Kondisi <select id="condition">
+          <option>cahaya biasa</option>
+          <option>cahaya terang</option>
+        </select></label>
+        <label><input id="random" type="checkbox" checked> Acak urutan huruf</label>
+        <label><input id="save-photo" type="checkbox"> Simpan gambar kamera utuh (wajah bisa ikut)</label>
+      </div>
+      <p id="test-progress" role="status"></p>
+    </section>
+
+    <section class="test-panel" aria-labelledby="h-results">
+      <h2 id="h-results">Hasil uji webcam</h2>
+      <table id="test-table" class="tests" hidden>
+        <thead><tr id="test-head"></tr></thead>
+        <tbody id="test-rows"></tbody>
+        <tfoot><tr id="test-total"></tr></tfoot>
+      </table>
+      <div id="test-actions" class="actions" hidden>
+        <button id="btn-download" type="button" class="btn">Unduh CSV</button>
+        <button id="btn-clear" type="button" class="btn">Hapus hasil</button>
+      </div>
+    </section>
+    <footer class="footer">
+      <p>Dibuat oleh Vulfix</p>
+      <p>Foto tangan: Samuel Ady Sanjaya, <a href="https://doi.org/10.17632/ywnjpbcz8m.1">BISINDO Alphabet Image Data</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, dipotong</p>
+    </footer>
+  </main>
+  <script type="module" src="js/halaman-uji.js"></script>
+</body>
+</html>

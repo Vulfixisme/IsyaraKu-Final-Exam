@@ -1,0 +1,186 @@
+split,huruf,file
+train,A,A _Bebas_Iphone_14Pro.jpg
+train,A,A_Background Polos Terang_Oppo_A95.jpg
+train,A,A_Baju_Apple_Iphone 11.jpg
+train,A,A_Baju_Vivo_V21.jpg
+train,A,A_Bebas_Apple_Iphone 11.jpg
+train,A,A_Bebas_Apple_Iphone 12.JPG
+train,A,A_Bebas_Apple_Iphone XS.jpg
+train,A,A_Gelap_Apple_Iphone XS.jpg
+train,A,A_Polos Gelap_Apple_Iphone 11.jpg
+train,A,A_Polos Gelap_Samsung_A51.jpg
+train,A,A_Terang_Apple_Iphone XS.jpg
+train,B,B_Baju_Apple_Iphone 11.jpg
+train,B,B_Bebas_Apple_Iphone 12.JPG
+train,B,B_Polos Gelap_Apple_Iphone 11.jpg
+train,C,C_BEBAS_Apple_Iphone 12.JPG
+train,C,C_Polos Gelap_Samsung_A51.jpg
+train,D,D_Baju_Apple_iPhone 13.jpg
+train,D,D_Bebas_Apple_Iphone 11.jpg
+train,D,D_BEBAS_Apple_Iphone 12.JPG
+train,D,D_Bebas_Apple_Iphone XS.jpg
+train,D,D_Polos Gelap_Apple_Iphone 11.jpg
+train,D,D_Polos Gelap_Apple_iPhone 13.jpg
+train,D,D_Polos Gelap_ROG_Phone5.jpg
+train,D,D_Terang_Apple_Iphone XS.jpg
+train,E,E_Baju_Apple_Iphone 11.jpg
+train,E,E_Baju_Samsung_A22.jpg
+train,E,E_BEBAS_Apple_Iphone 12.JPG
+train,F,F_backgroundbaju_VIVO_V20.jpeg
+train,F,F_Baju_Apple_Iphone 11.jpg
+train,F,F_Bebas_Apple_Iphone 11.jpg
+train,F,F_BEBAS_Apple_Iphone 12.JPG
+train,F,F_Polos Gelap_Samsung_A51.jpg
+train,G,G_BEBAS_Apple_Iphone 12.JPG
+train,H,H_Baju_Apple_Iphone 11.jpg
+train,H,H_Baju_Apple_iPhone 13.jpg
+train,H,H_BEBAS_Apple_Iphone 12.JPG
+train,H,H_Polos Gelap_Apple_iPhone 13.jpg
+train,H,H_Polos Gelap_Samsung_A51.jpg
+train,I,I_backgroundbaju_VIVO_V20.jpeg
+train,I,I_Baju_Apple_Iphone 11.jpg
+train,I,I_BEBAS_Apple_Iphone 12.JPG
+train,I,I_gelap_Iph_Iph15.jpg
+train,I,I_Polos Gelap_Apple_Iphone 11.jpg
+train,J,J_BEBAS_Apple_Iphone 12.JPG
+train,J,J_Polos Gelap_Samsung_A51.jpg
+train,K,K_Baju_Apple_Iphone 11.jpg
+train,K,K_BEBAS_Apple_Iphone 12.JPG
+train,K,K_Polos Gelap_Apple_Iphone 11.jpg
+train,K,K_Polos Gelap_Apple_iPhone 13.jpg
+train,L,E_Baju_Apple_Iphone 11.jpg
+train,L,L_Baju_Apple_Iphone XS.jpg
+train,L,L_Batik_Sony_A7C.JPG
+train,L,L_BEBAS_Apple_Iphone 12.JPG
+train,L,L_Polos Gelap_Samsung_A51.jpg
+train,M,M_Baju_Apple_Iphone 11.jpg
+train,M,M_BEBAS_Apple_Iphone 12.JPG
+train,M,M_Bebas_Apple_Iphone XS.jpg
+train,M,M_Polos Gelap_Apple_Iphone 11.jpg
+train,N,N_BEBAS_Apple_Iphone 12.JPG
+train,N,N_Polos Terang_Apple_Iphone 11.jpg
+train,O,0_BEBAS_Apple_Iphone 12.JPG
+train,O,O_Baju_Apple_Iphone XS.jpg
+train,O,O_Gelap_Apple_Iphone XS.jpg
+train,O,O_gelap_Iph_Iph15.jpg
+train,P,P_background baju_Samsung_A33.jpg
+train,P,P_Baju_Apple_Iphone 11.jpg
+train,P,P_Baju_Apple_iPhone 13.jpg
+train,P,P_Baju_Apple_Iphone XS.jpg
+train,P,P_Baju_Samsung_A22.jpg
+train,P,P_Baju_Vivo_V21.jpg
+train,P,P_Bebas_Apple_Iphone 11.jpg
+train,P,P_BEBAS_Apple_Iphone 12.JPG
+train,P,P_Bebas_ROG_Phone5.jpg
+train,P,P_Gelap_Apple_Iphone XS.jpg
+train,P,P_Polos Gelap_Apple_Iphone 11.jpg
+train,P,P_Polos Gelap_Apple_iPhone 13.jpg
+train,P,P_Polos Terang_Apple_Iphone 11.jpg
+train,P,P_Terang_Apple_Iphone XS.jpg
+train,R,R_Baju_Apple_Iphone XS.jpg
+train,R,R_Batik_Sony_A7C.JPG
+train,R,R_BEBAS_Apple_Iphone 12.JPG
+train,R,R_gelap_Iph_Iph15.jpg
+train,R,R_Polos Gelap_Samsung_A51.jpg
+train,S,S_Baju_Apple_Iphone 11.jpg
+train,S,S_BEBAS_Apple_Iphone 12.JPG
+train,S,S_gelap_Iph_Iph15.jpg
+train,T,T_backgroundbaju_VIVO_V20.jpeg
+train,T,T_Baju_Apple_Iphone 11.jpg
+train,U,U_Baju_Apple_Iphone 11.jpg
+train,U,U_Batik_Sony_A7C.JPG
+train,U,U_BEBAS_Apple_Iphone 12.JPG
+train,U,U_gelap_Iph_Iph15.jpg
+train,U,U_Polos Gelap_Apple_Iphone 11.jpg
+train,U,U_Polos Gelap_Apple_iPhone 13.jpg
+train,U,U_Polos Gelap_Samsung_A51.jpg
+train,V,20240509_185935.jpg
+train,V,V_backgroundbebas_VIVO_V20.jpeg
+train,V,V_Baju_Apple_Iphone 11.jpg
+train,V,V_Baju_Apple_iPhone 13.jpg
+train,V,V_Batik_Sony_A7C.JPG
+train,V,V_BEBAS_Apple_Iphone 12.JPG
+train,V,V_gelap_Iph_Iph15.jpg
+train,V,V_Polos Gelap_Apple_Iphone 11.jpg
+train,V,V_Polos Gelap_Apple_iPhone 13.jpg
+train,V,V_Polos Gelap_Samsung_A51.jpg
+train,W,W_Baju_Iphone_14Pro (2).jpg
+train,W,W_Bebas_Apple_Iphone 11.jpg
+train,W,W_BEBAS_Apple_Iphone 12.JPG
+train,W,W_Polos Gelap_Apple_Iphone 11.jpg
+train,W,W_Polos Gelap_iPhone_14 Pro (2).jpg
+train,W,W_Polos Gelap_Samsung_A51.jpg
+train,X,X_background gelap_Samsung_A33.jpg
+train,X,X_Baju_Iphone_14Pro (2).jpg
+train,X,X_Hitam Polos_Vivo_V21.jpg
+train,X,X_polos gelap_iphone_xr.jpg
+train,X,X_Polos Gelap_Samsung_A51.jpg
+train,X,X_Polos Terang_Vivo_V21.jpg
+train,Y,Y_Baju_Apple_Iphone 11.jpg
+train,Y,Y_Baju_Apple_Iphone XS.jpg
+train,Y,Y_Bebas_Apple_Iphone 11.jpg
+train,Y,Y_BEBAS_Apple_Iphone 12.JPG
+train,Y,Y_Bebas_Redmi_Note 12 Pro.jpg
+train,Y,Y_gelap_Iph_Iph15.jpg
+train,Y,Y_Polos Gelap_Apple_Iphone 11.jpg
+train,Y,Y_Polos Gelap_Samsung_A51.jpg
+train,Z,Z_Background Baju (Garis)_Samsung_A53.jpg
+train,Z,Z_Baju_Apple_Iphone 11.jpg
+train,Z,Z_BEBAS_Apple_Iphone 12.JPG
+train,Z,Z_gelap_Iph_Iph15.jpg
+train,Z,Z_Polos Gelap_Apple_iPhone 13.jpg
+val,A,A_Polos Terang_Samsung_A21S.jpeg
+val,H,H_Polos Terang_Samsung_A21S.jpeg
+val,U,U_Bebas_Xiaomi_Poco X3.jpg
+val,Y,Y_Bebas_Xiaomi_Poco X3.jpg
+test,A,A_ Polos Terang_Xiaomi _Note 8 Pro.jpg
+test,A,A_Baju_Realme_7i.jpg
+test,A,A_Polos Gelap_Infinix_Hot 11s NFC.jpg
+test,A,A_Polos Gelap_Realme_7i.jpg
+test,A,A_Polos Terang_Realme_7i.jpg
+test,B,B_Bebas_Samsung_A23.jpeg
+test,C,C_Baju_Realme_7i.jpg
+test,C,C_Bebas_Samsung_A23.jpeg
+test,C,C_Polos Gelap_Infinix_Hot 11s NFC.jpg
+test,D,D_Baju_Realme_7i.jpg
+test,D,D_Bebas_Realme_7i.jpg
+test,D,D_Bebas_Samsung_A23.jpeg
+test,D,D_Polos Gelap_Realme_7i.jpg
+test,D,D_Polos Terang_Realme_7i.jpg
+test,E,E_Baju_Realme_7i.jpg
+test,E,E_Baju_Samsung_A23.jpeg
+test,F,F_Baju_Realme_7i.jpg
+test,F,F_Bebas_Realme_7i.jpg
+test,F,F_Polos Gelap_Infinix_Hot 11s NFC.jpg
+test,F,F_Polos Terang_Realme_7i.jpg
+test,H,H_Baju_Realme_7i.jpg
+test,H,H_Bebas_Samsung_A23.jpeg
+test,H,H_Polos Gelap_Realme_7i.jpg
+test,H,H_Polos Terang_Realme_7i.jpg
+test,I,I_Baju_Realme_7i.jpg
+test,J,J_Baju_Realme_7i.jpg
+test,J,J_Bebas_Samsung_A23.jpeg
+test,K,K_Baju_Realme_7i.jpg
+test,K,K_Polos Terang_Realme_7i.jpg
+test,L,L_Baju_Realme_7i.jpg
+test,M,M_Baju_Realme_7i.jpg
+test,N,N_Baju_Realme_7i.jpg
+test,P,P_Polos Terang_Realme_7i.jpg
+test,P,P_Putih_Samsung_M51.jpg
+test,Q,Q_Baju_Realme_7i.jpg
+test,T,T_Baju_Realme_7i.jpg
+test,T,T_Bebas_Samsung_A23.jpeg
+test,T,T_Polos Terang_Realme_7i.jpg
+test,U,U_Baju_Realme_7i.jpg
+test,V,V_Baju_Realme_7i.jpg
+test,V,V_Bebas_Samsung_A23.jpeg
+test,V,V_Putih_Samsung_M51.jpg
+test,W,W_Baju_Realme_7i.jpg
+test,W,W_Bebas_Xiaomi _Note 8 Pro.jpg
+test,W,W_Polos gelap_Infinix_Hot 11s NFC.jpg
+test,W,W_Polos Gelap_Realme_7i.jpg
+test,W,W_Polos Terang_Realme_7i.jpg
+test,X,X_Baju_Realme_7i.jpg
+test,X,X_Bebas_Samsung_A23.jpeg
+test,X,X_Putih_Samsung_M51.jpg
+test,Z,Z_Baju_Realme_7i.jpg

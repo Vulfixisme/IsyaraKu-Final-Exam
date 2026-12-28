@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang | IsyaraKu</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tentang.css">
+</head>
+<body class="about-page">
+  <nav class="topbar sticky" aria-label="Halaman">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="44" height="44"> <span>IsyaraKu <small>Kafe Rumah Ibu</small></span></a>
+    <a href="index.html">Beranda</a>
+    <a href="kasir.html">Kasir</a>
+    <a href="belajar.html">Belajar</a>
+    <a href="tentang.html" aria-current="page">Tentang</a>
+  </nav>
+  <main>
+    <div class="about-intro">
+      <h1>Bagaimana IsyaraKu dibuat</h1>
+      <p>IsyaraKu membaca 26 huruf BISINDO dari kamera, menyusunnya menjadi pesanan, lalu mengucapkannya untuk kasir.</p>
+      <nav class="contents" aria-label="Isi halaman">
+        <a href="#pemakaian">Cara pemakaian</a>
+        <a href="#tahapan">Tahapan pembuatan</a>
+        <a href="#grafik">Grafik pelatihan</a>
+        <a href="#hasil">Hasil</a>
+        <a href="#gradcam">Grad-CAM</a>
+        <a href="#catatan">Catatan</a>
+        <a href="#lisensi">Lisensi</a>
+      </nav>
+    </div>
+
+    <section id="pemakaian" aria-labelledby="h-usage">
+      <h2 id="h-usage">Cara pemakaian</h2>
+      <div class="halves">
+        <div>
+          <h3>Memesan di Kasir</h3>
+          <ol>
+            <li>Tekan <b>Mulai kamera</b>, lalu angkat tangan di depan dada.</li>
+            <li>Eja nama menu tanpa spasi. Tahan tiap huruf 1 detik.</li>
+            <li>Tekan <b>Ya, tambah</b> begitu nama menunya benar.</li>
+            <li>Untuk combo, eja COMBO, turunkan tangan, lalu angkat jari sesuai nomornya.</li>
+            <li>Untuk berbicara dengan kasir, eja awal kalimatnya, misalnya SAYA, lalu turunkan tangan. Kalimat yang muncul diucapkan sendiri.</li>
+            <li>Kasir menanyakan jumlahnya dan mengubahnya dengan tombol + dan −.</li>
+            <li>Tekan <b>Kirim pesanan</b>, lalu baca balasan kasir di kamera.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Berlatih di Belajar</h3>
+          <ol>
+            <li>Pilih satu huruf, lalu tekan <b>Mulai kamera</b>.</li>
+            <li>Tirukan foto contohnya dan tahan 1 detik.</li>
+            <li>Kalau sudah tepat, tekan <b>Huruf berikutnya</b>.</li>
+          </ol>
+          <h3>Mengganti model</h3>
+          <p>Buka <b>Pengaturan kamera</b> di Kasir atau Belajar, lalu pilih EfficientNetB0, MobileNetV2, atau CNN custom.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tahapan" aria-labelledby="h-steps">
+      <h2 id="h-steps">Tahapan pembuatan</h2>
+      <ol class="stages">
+        <li><b>Dataset</b> 4.767 foto huruf A sampai Z dari Mendeley Data, 180 sampai 184 foto per huruf.</li>
+        <li><b>Crop tangan</b> MediaPipe mencari sampai dua tangan, lalu foto dipotong dan diperkecil ke 224 × 224. Tersisa 4.582 foto yang tangannya terbaca.</li>
+        <li><b>Pembagian data</b> Dibagi per HP pemotret: 29 HP untuk train, 7 untuk validation, 7 untuk test. Model diuji dengan tangan yang belum pernah dilihatnya.</li>
+        <li><b>Augmentasi</b> Foto train diberi zoom, geser, rotasi, dan perubahan cahaya dengan rasio 1:4, menjadi 16.460 foto. Foto validation dan test tidak diaugmentasi.</li>
+        <li><b>CNN custom</b> Dirancang sendiri dengan 5 blok konvolusi dan dilatih dari nol.</li>
+        <li><b>Transfer learning</b> MobileNetV2 dan EfficientNetB0 memakai bobot ImageNet, lalu dilatih dua tahap.</li>
+        <li><b>Evaluasi</b> Ketiga model diuji pada 650 foto test yang sama.</li>
+        <li><b>Grad-CAM</b> Memeriksa bagian gambar yang dipakai model untuk menebak.</li>
+        <li><b>Export</b> Model diubah ke TensorFlow.js supaya berjalan di browser, 7,4 sampai 15,6 MB per model.</li>
+        <li><b>Web</b> Dibuat dengan HTML, CSS, dan JavaScript tanpa backend.</li>
+        <li><b>Uji webcam</b> Wajah pengguna ternyata mengacaukan tebakan, jadi web menutupnya sebelum gambar dibaca model.</li>
+      </ol>
+    </section>
+
+    <section id="grafik" aria-labelledby="h-charts">
+      <h2 id="h-charts">Grafik pelatihan</h2>
+      <div>
+        <div class="chart-bar">
+          <div class="actions" role="group" aria-label="Isi grafik">
+            <button type="button" data-metric="accuracy" aria-pressed="true">Accuracy</button>
+            <button type="button" data-metric="loss" aria-pressed="false">Loss</button>
+          </div>
+          <p class="legend"><span class="train">data train</span> <span class="val">data validation</span> <span class="tune">mulai fine-tuning</span></p>
+        </div>
+        <!-- Diisi tentang.js dari data/pelatihan/, salinan reports/log_p2_*.csv. -->
+        <div id="charts" class="charts"><p>Grafik sedang dimuat.</p></div>
+        <ul>
+          <li><b>Fine-tuning paling berpengaruh.</b> Begitu seluruh jaringan ikut dilatih, accuracy validation MobileNetV2 dan EfficientNetB0 langsung naik.</li>
+          <li><b>Ketiga model overfitting.</b> Garis train mendekati 100%, garis validation berhenti lebih rendah. Jaraknya paling lebar di CNN.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="hasil" aria-labelledby="h-results">
+      <h2 id="h-results">Hasil</h2>
+      <div>
+        <table class="results">
+          <thead><tr><td></td><th scope="col">CNN custom</th><th scope="col">Mobile<wbr>NetV2</th><th scope="col">Efficient<wbr>NetB0</th></tr></thead>
+          <tbody>
+            <tr class="main"><th scope="row">Accuracy test</th><td>89,4%</td><td>94,6%</td><td>95,4%</td></tr>
+            <tr><th scope="row">F1-score test</th><td>89,5%</td><td>94,7%</td><td>95,4%</td></tr>
+            <tr><th scope="row">Salah dari 650 foto test</th><td>69</td><td>35</td><td>30</td></tr>
+            <tr><th scope="row">Validation tanpa augmentasi</th><td>80,2%</td><td>92,0%</td><td>92,0%</td></tr>
+            <tr><th scope="row">Validation dengan augmentasi</th><td>88,3%</td><td>95,3%</td><td>95,8%</td></tr>
+            <tr><th scope="row">Benar di webcam, 25 percobaan</th><td>22</td><td>23</td><td>25</td></tr>
+            <tr><th scope="row">Ukuran di web</th><td>7,4 MB</td><td>8,7 MB</td><td>15,6 MB</td></tr>
+            <tr><th scope="row">Lama training</th><td>130 menit</td><td>22 menit</td><td>25 menit</td></tr>
+          </tbody>
+        </table>
+        <ul>
+          <li><b>EfficientNetB0 paling akurat,</b> jadi web memakainya sebagai pilihan awal. MobileNetV2 hanya terpaut 5 foto dan ukurannya sekitar setengahnya.</li>
+          <li><b>M dan N paling sering tertukar,</b> karena bedanya hanya dua atau tiga jari yang menempel di telapak.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="gradcam" aria-labelledby="h-gradcam">
+      <h2 id="h-gradcam">Grad-CAM</h2>
+      <div>
+        <p>Warna merah menandai bagian yang paling memengaruhi tebakan EfficientNetB0.</p>
+        <div class="heatmaps">
+          <figure><img src="assets/gradcam/benar-c.jpg" alt="Foto huruf C dan peta panasnya. Merah berada di dalam lengkungan tangan." width="310" height="628" loading="lazy"><figcaption><b>C dibaca C</b> Yakin 96%. Model melihat lengkungan tangan.</figcaption></figure>
+          <figure><img src="assets/gradcam/benar-u.jpg" alt="Foto huruf U dan peta panasnya. Merah berada di ruang antara jari." width="310" height="628" loading="lazy"><figcaption><b>U dibaca U</b> Yakin 90%. Model melihat ruang di antara jari.</figcaption></figure>
+          <figure><img src="assets/gradcam/salah-m-n.jpg" alt="Foto huruf M dan peta panasnya. Merah berada di jari yang menempel di telapak." width="310" height="628" loading="lazy"><figcaption><b>M dibaca N</b> Yakin 84%. Tempatnya benar, tetapi jumlah jarinya salah dihitung.</figcaption></figure>
+          <figure><img src="assets/gradcam/salah-y-l.jpg" alt="Foto huruf Y dan peta panasnya. Merah hanya berada di satu tangan." width="310" height="628" loading="lazy"><figcaption><b>Y dibaca L</b> Yakin 57%. Jari tangan kedua hampir tidak diperhatikan.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="catatan" aria-labelledby="h-notes">
+      <h2 id="h-notes">Catatan</h2>
+      <div class="halves">
+        <div>
+          <h3>Supaya isyarat mudah terbaca</h3>
+          <ul>
+            <li>Nyalakan lampu di depan, bukan di belakang.</li>
+            <li>Pegang tangan di depan dada, jangan di depan wajah.</li>
+            <li>Untuk huruf dobel, turunkan tangan sebentar sebelum huruf kedua.</li>
+            <li>Pakai Google Chrome dan sambungan internet.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Keterbatasan</h3>
+          <ul>
+            <li>Jumlah porsi belum bisa diisyaratkan. Kasir mengubahnya dengan tombol.</li>
+            <li>Web baru mengenal huruf, belum isyarat kata, jadi memesan lebih lama.</li>
+            <li>Satu huruf yang salah membuat menu tidak ditemukan dan perlu dihapus dulu.</li>
+            <li>Uji webcam baru melibatkan satu orang di satu tempat.</li>
+            <li>Model hanya membaca isyarat diam. J dan Z yang bergerak dikenali dari satu posisi.</li>
+            <li>R masih sulit dibaca lewat webcam di ketiga model.</li>
+            <li>Gambar kamera tidak dikirim ke server. Balasan suara kasir diproses layanan Google lewat Chrome.</li>
+            <li>Harga menu hanya contoh.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="lisensi" aria-labelledby="h-license">
+      <h2 id="h-license">Lisensi</h2>
+      <ul>
+        <li><b>Kode:</b> MIT, tersedia di <a href="https://github.com/Vulfixisme/IsyaraKu-Final-Exam">GitHub</a>.</li>
+        <li><b>Dataset dan foto tangan:</b> Samuel Ady Sanjaya, <a href="https://doi.org/10.17632/ywnjpbcz8m.1">BISINDO Alphabet Image Data</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Foto dipotong dan diubah ukurannya.</li>
+        <li><b>Font Atkinson Hyperlegible dan Quicksand:</b> SIL Open Font License 1.1.</li>
+        <li><b>TensorFlow.js dan MediaPipe:</b> Apache License 2.0.</li>
+        <li><b>Nama, logo, dan menu Kafe Rumah Ibu:</b> dipakai sebagai contoh kasus, tidak termasuk lisensi MIT.</li>
+      </ul>
+    </section>
+    <footer class="footer"><p>Dibuat oleh Vulfix</p></footer>
+  </main>
+  <script type="module" src="js/tentang.js"></script>
+</body>
+</html>

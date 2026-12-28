@@ -1,0 +1,234 @@
+/* Gaya bersama semua halaman: putih, hitam, dan cokelat dari poster menu, tanpa kartu dan garis. Bagian dipisah dengan jarak dan ukuran huruf.
+   Tiap halaman punya satu bidang cokelat yang menyambung di atas, seperti pita di poster. Sisanya putih.
+   Susunan yang hanya dipakai halaman Kasir ada di kasir.css, halaman Tentang di tentang.css. */
+@font-face { font-family: Atkinson; font-weight: 400; font-display: swap; src: url(../assets/font/atkinson-hyperlegible-regular.woff2) format("woff2"); }
+@font-face { font-family: Atkinson; font-weight: 700; font-display: swap; src: url(../assets/font/atkinson-hyperlegible-bold.woff2) format("woff2"); }
+
+:root {
+  --black: #111111;
+  --accent: #7A6253; /* pita atas "arahan/Poster Menu Kafe Rumah Ibu A3.pdf" */
+  --gray: #595959;  /* keterangan kecil */
+  --guess: #8A8A8A; /* sisa tebakan menu, hanya untuk huruf besar */
+  --ok: #1B7A34;    /* hanya untuk "terkirim" */
+  --bad: #C62828;   /* hanya untuk kesalahan */
+  --main: var(--black); --main-text: #fff; /* warna tombol utama */
+  --side: 20px;     /* jarak tepi kiri dan kanan */
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* hanya untuk pembaca layar */
+
+body { margin: 0; background: #fff; color: var(--black); font: 18px/1.3 Atkinson, "Segoe UI", sans-serif; }
+/* Bidang cokelat: tulisannya putih, tombol utamanya putih dengan tulisan cokelat. */
+.topbar, .home-intro, .camera-panel, .cashier-screen section:last-child { --gray: #fff; --main: #fff; --main-text: var(--accent); background: var(--accent); color: #fff; }
+h1, h2, p, dl, dd, ul { margin: 0; padding: 0; }
+h1 { font-size: clamp(34px, 10.7vw, 40px); line-height: 1.1; }
+h2 { font-size: 22px; }
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--black); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; } /* cincin putih supaya terlihat di atas kamera */
+.note, [data-info] { color: var(--gray); font-size: 16px; }
+.error { color: var(--bad); font-weight: 700; }
+.price, dd { font-family: Quicksand, Atkinson, sans-serif; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; } /* angka harga, nolnya tanpa garis miring */
+
+/* Semua tombol berupa teks bergaris bawah, kecuali satu tombol utama. */
+button, select, input { color: inherit; font: inherit; }
+button, summary { cursor: pointer; }
+button, summary, .btn { min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 4px; background: none; text-align: left; text-decoration: underline; text-underline-offset: 4px; }
+button:hover, summary:hover, .btn:hover { text-decoration-thickness: 3px; }
+button:disabled { color: var(--gray); text-decoration: none; cursor: default; }
+button, summary, .btn { transition: transform 0.15s; }
+:is(button, summary, .btn):active:not(:disabled) { transform: scale(0.96); }
+a.btn { display: inline-flex; align-items: center; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-top: 4px; }
+
+/* Satu tombol utama pada satu waktu. Kalau tombol utamanya berganti, JS memilihnya lewat data-main di <body>. */
+.primary, [data-main="start"] #btn-start:enabled, [data-main="add"] .suggestion:first-child, [data-main="send"] #btn-send,
+[data-main="next"] #btn-next, [data-main="test"] #btn-test:enabled, [data-main="discount"] #btn-discount, [data-main="reply"] [data-mic] {
+  min-height: 56px; padding: 0 24px; border-radius: 28px; background: var(--main); color: var(--main-text); font-size: 22px; font-weight: 700; text-decoration: none;
+  &:hover { background: color-mix(in srgb, var(--main), #000 8%); } /* sedikit lebih gelap saat disorot */
+}
+
+select, input { min-width: 0; min-height: 44px; padding: 4px 12px; border: 1px solid var(--black); border-radius: 8px; background: #fff; color: var(--black); --gray: #595959; } /* kotak isian tetap putih di bidang cokelat */
+input[type="checkbox"] { flex: none; width: 22px; min-height: 22px; margin: 0; accent-color: var(--black); }
+::placeholder { color: var(--gray); opacity: 1; }
+
+/* Navigasi. Di Kasir dan Belajar letaknya di atas kolom kanan, di halaman lain menempel di atas layar. */
+.topbar { container-type: inline-size; display: flex; align-items: center; padding: 8px var(--side); font-size: 16px; }
+.topbar a { display: flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; }
+.topbar > a:not(.brand) { padding: 0 10px; } /* jarak antar menu 20px */
+.topbar > a:last-child { margin-right: -10px; } /* tulisan terakhir sejajar dengan tepi halaman */
+.topbar a:hover { text-decoration: underline; }
+.topbar a[aria-current] { font-weight: 700; }
+.topbar .brand { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-right: auto; font-size: 18px; font-weight: 700; line-height: 1.1; }
+.topbar small { display: block; font-size: 16px; font-weight: 400; }
+.topbar.sticky { position: sticky; top: 0; z-index: 1; }
+html:has(.sticky) { scroll-padding-top: 68px; } /* yang difokus tidak tertutup navigasi */
+@media (max-width: 480px) {
+  .topbar { padding: 8px 14px; }
+  .topbar .brand { gap: 6px; }
+  .topbar img { width: 36px; height: 36px; }
+}
+/* Navigasinya sempit: nama kafe disembunyikan, lalu tinggal logo, supaya empat menu tetap satu baris. */
+@container (max-width: 455px) { .topbar small { display: none; } }
+@container (max-width: 415px) { .topbar .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@container (max-width: 305px) { .topbar > a:not(.brand) { padding: 0 6px; } }
+@container (min-width: 600px) { .topbar > a:not(.brand) { padding: 0 12px; } .topbar > a:last-child { margin-right: -12px; } }
+
+/* Kamera di Kasir dan Belajar */
+.camera-page main { display: flex; flex-direction: column; }
+.camera-panel { position: relative; overflow: hidden; border-bottom-right-radius: 72px; }
+.camera { position: relative; width: 100%; max-height: 62dvh; aspect-ratio: 4 / 3; background: url(../assets/tangan.svg) center / auto 100% no-repeat; } /* tangan dari logo kafe, tertutup video begitu kamera menyala */
+.camera video, .camera canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.camera .crop { display: none; } /* gambar yang dibaca model tidak ditampilkan ke pengguna */
+#overlay { filter: grayscale(1) brightness(2); } /* detector.js menggambar titik tangan berwarna jingga, di sini menjadi putih */
+#btn-start { position: absolute; inset: 34% 0 0; width: max-content; height: max-content; margin: auto; font-size: 22px; }
+
+/* Huruf yang terbaca: lingkaran hitam, cincin putihnya terisi selama isyarat ditahan. */
+.reading { position: absolute; top: 16px; left: 16px; display: grid; place-items: center; width: 88px; height: 88px; border-radius: 50%; background: var(--black); color: #fff; transition: opacity 0.2s; }
+/* Tanpa huruf, lingkarannya hilang. Jedanya mencegah kedip saat tangan hilang sebentar. Selama uji webcam lingkarannya tetap ada, karena cincinnya menghitung waktu. */
+body:not([data-main="stop"]) .reading:has(.letter:empty) { opacity: 0; transition-delay: 0.4s; }
+#hold-progress { --hold: 0; position: absolute; inset: 5px; border-radius: 50%; background: conic-gradient(#fff calc(var(--hold) * 1turn), #555 0); mask: radial-gradient(closest-side, transparent calc(100% - 8px), #000 calc(100% - 7px)); }
+.letter { font-size: 48px; font-weight: 700; line-height: 1; }
+.letter.unsure { color: #999; }
+
+/* Teks film di atas kamera: ucapan pelanggan (.spoken), balasan kasir (.reply), hasil latihan (.result), dan tiga tebakan teratas (.top3).
+   Kalau kosong, tidak ada yang tampil. */
+.spoken, .reply, .result, .top3 { --edge: var(--black); position: absolute; color: #fff; font-weight: 700; pointer-events: none;
+  text-shadow: 0.07em 0 var(--edge), -0.07em 0 var(--edge), 0 0.07em var(--edge), 0 -0.07em var(--edge),
+    0.05em 0.05em var(--edge), -0.05em 0.05em var(--edge), 0.05em -0.05em var(--edge), -0.05em -0.05em var(--edge); } /* tepi hitam */
+.spoken, .reply, .result { inset: auto 16px 16px; font-size: 32px; line-height: 1.15; text-align: center; text-wrap: balance; overflow-wrap: anywhere; }
+
+/* Petunjuk satu kalimat, isinya diatur showGuide() */
+.guide { min-height: 2.6em; font-size: 20px; }
+
+.settings summary { display: flex; align-items: center; }
+.settings p, .settings label { display: block; margin-top: 8px; }
+.settings select { max-width: 100%; }
+
+@media (min-width: 1000px) {
+  :root { --side: 28px; --columns: minmax(0, 7fr) minmax(390px, 3fr); } /* kamera 70% di kiri */
+  .camera-page { display: grid; }
+  .camera-page main { display: contents; }
+  .camera-page .topbar { grid-area: nav; }
+  .camera-panel { grid-area: camera; border-bottom-right-radius: 120px; }
+  .camera { position: absolute; inset: 0; height: 100%; max-height: none; }
+  .reading { top: 28px; left: 28px; width: 148px; height: 148px; }
+  #hold-progress { inset: 8px; mask: radial-gradient(closest-side, transparent calc(100% - 11px), #000 calc(100% - 10px)); }
+  .letter { font-size: 84px; }
+  .reply, .result { inset: auto 72px 32px; font-size: 56px; }
+  .settings { position: relative; }
+  .settings div { position: absolute; right: 0; bottom: 100%; z-index: 1; width: 360px; padding: 12px 24px 20px; border-radius: 20px 20px 0 0; background: #fff; }
+}
+
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } } /* gerak.js juga memeriksa pilihan ini */
+
+/* Beranda: kalimat besar dan satu tombol, lalu daftar menu */
+.home-intro { display: grid; gap: 16px 40px; padding: 20px var(--side) 40px; border-bottom-right-radius: 72px; } /* sudutnya sama dengan kamera */
+.home-intro h1 { font-size: clamp(40px, 4.7vw, 64px); }
+.home-intro :is(h1, p), .letters-panel h2 { text-wrap: balance; } /* tidak ada satu kata yang jatuh sendirian */
+.home-intro .btn { margin-top: 12px; }
+
+/* Ejaan tangan menu yang dipilih. beranda.js mengisi --rows (jumlah kata), --longest (huruf di kata terpanjang), dan --letters (semua huruf). */
+.spell-photos, .spell-bar { container-type: inline-size; display: flex; flex-direction: column; }
+.word, .part { display: flex; }
+.word { flex-wrap: wrap; }
+.spell-photos figure, .spell-bar figure { margin: 0; }
+.spell-photos img, .spell-bar img { display: block; width: 100%; aspect-ratio: 1; }
+.spell-photos { gap: 8px; min-height: 128px; }
+.spell-photos:empty, .spell-bar:empty { display: none; } /* belum ada menu yang dipilih */
+.spell-photos .word { gap: 8px 4px; }
+.spell-photos .part { gap: 4px; }
+.spell-photos figure { width: calc(100cqw / min(var(--longest), 7) - 4px); max-width: 112px; } /* di HP paling banyak 7 foto sebaris */
+.spell-photos figcaption { font-weight: 700; line-height: 22px; text-align: center; }
+
+/* Bidang cokelat yang tersisa setelah digulir: bilah navigasi ini, dengan ejaan yang sama dalam ukuran kecil. */
+.spell-bar { position: absolute; inset: 100% 0 auto; flex-flow: row wrap; gap: 4px 8px; padding: 0 14px 10px; background: inherit; opacity: 0; transform: translateY(-8px); transition: opacity 0.2s, transform 0.2s; pointer-events: none; }
+.spell-bar.shown { opacity: 1; transform: none; }
+.spell-bar .part { gap: 2px; }
+.spell-bar figure { width: clamp(26px, 100cqw / var(--letters) - 2px, 36px); }
+.spell-bar figcaption { display: none; }
+.menu-board { columns: 4 250px; column-gap: 40px; padding: 40px var(--side) 12px; }
+.menu-board section { margin-bottom: 28px; break-inside: avoid; }
+.menu-board ul { margin-top: 4px; list-style: none; }
+.menu-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 30px; text-decoration: none; }
+.menu-item:hover span:first-child { text-decoration: underline; }
+.menu-item[aria-pressed="true"] span:first-child { font-weight: 700; text-decoration: underline 3px; }
+@media (pointer: coarse) { .menu-item { min-height: 44px; } } /* layar sentuh */
+.footer { padding: 0 var(--side) 28px; color: var(--gray); font-size: 16px; }
+@media (min-width: 1200px) {
+  .home-intro { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-bottom: 56px; border-bottom-right-radius: 120px; } /* sejajar dengan empat kolom menu */
+  .spell { grid-column: span 3; }
+  .spell-photos { height: 312px; } /* tingginya tetap, jadi daftar menu tidak bergeser saat menunya diganti */
+  .spell-photos figure { width: min(100cqw / var(--longest) - 4px, 312px / var(--rows) - 30px); max-width: none; } /* 30px = huruf di bawah foto dan jaraknya */
+}
+@media (min-width: 1000px) {
+  .spell-bar { position: static; flex: 1; flex-wrap: nowrap; justify-content: center; margin: 0 12px; padding: 0; } /* di antara nama kafe dan navigasi */
+  .spell-bar .word { flex-wrap: nowrap; gap: 2px; }
+  .spell-bar figure { width: min(100cqw / var(--letters) - 4px, 40px); }
+}
+
+/* Belajar: contoh isyarat dan petunjuk di kanan kamera, daftar huruf di bawah kamera */
+.lesson-panel, .letters-panel, .test-panel { padding: 0 var(--side); }
+.lesson-panel { margin-top: 16px; }
+.example { display: block; width: min(100%, 220px); aspect-ratio: 1; margin: 12px 0; }
+.lesson-panel .actions { min-height: 56px; margin-top: 8px; } /* tingginya tetap saat tombolnya menjadi hitam */
+.save-status { margin-top: 8px; font-weight: 700; }
+.save-status.bad { color: var(--bad); }
+.result.bad { --edge: var(--bad); }
+.top3 { top: 16px; left: 116px; display: grid; align-content: center; height: 88px; margin: 0; padding: 0; list-style: none; font-size: 18px; }
+.letters-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; margin: 32px 0 24px; }
+.letters-panel h2 { margin-right: auto; }
+.letters { flex: 1 0 100%; display: grid; grid-template-columns: repeat(auto-fill, 44px); justify-content: space-between; }
+.letters button { font-size: 24px; text-decoration: none; }
+.letters [aria-current] { font-weight: 700; text-decoration: underline 4px; }
+
+/* Centang dari dua garis: kaki pendek ke bawah, lalu kaki panjang ke atas. .drawn = tergambar saat isyaratnya tepat, 220 ms. */
+.tick { position: relative; display: inline-block; width: 14px; height: 14px; margin-left: 4px; }
+.tick::before, .tick::after { --turn: rotate(45deg); content: ""; position: absolute; top: 7px; left: 0; width: 6px; height: 2.5px; border-radius: 2px; background: currentColor; transform: var(--turn); transform-origin: 0 50%; }
+.tick::after { --turn: rotate(-52deg); top: 11px; left: 4px; width: 13px; }
+.tick.drawn::before { animation: draw 80ms linear backwards; }
+.tick.drawn::after { animation: draw 140ms 80ms ease-out backwards; }
+@keyframes draw { from { transform: var(--turn) scaleX(0); } }
+.test-panel { margin: 24px 0; }
+.test-panel:has(#test-table[hidden]) { display: none; } /* belum ada hasil uji */
+.test-options { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 8px 0; }
+.test-options label, .settings .check { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.tests { width: 100%; margin-top: 8px; border-spacing: 0; table-layout: fixed; text-align: left; }
+.tests th:first-child { width: 64px; }
+.tests :is(th, td) { padding: 6px 12px 6px 0; vertical-align: top; }
+@media (min-width: 1000px) {
+  .belajar-page { grid-template: "camera nav" 60px "camera lesson" max(100dvh - 208px, 400px) "letters footer" 148px / var(--columns); }
+  .belajar-page .footer { grid-area: footer; align-self: end; padding-bottom: 16px; }
+  .lesson-panel { grid-area: lesson; display: flex; flex-direction: column; min-height: 0; margin-top: 12px; }
+  .example { flex: 0 1 clamp(334px, 30vw - 56px, 354px); align-self: flex-start; width: auto; min-height: 160px; } /* selebar kolomnya, mengecil di layar pendek */
+  .top3 { top: 28px; left: 196px; height: 148px; font-size: 24px; }
+  .letters-panel { grid-area: letters; align-content: start; margin: 0; padding-top: 12px; }
+  .letters { grid-template-columns: repeat(13, 44px); }
+  .test-panel { grid-column: 1; max-width: 1000px; }
+}
+
+/* Layar kasir: pesanan di kiri, alat balas di kanan */
+.cashier-screen { display: grid; grid-template: auto 1fr / minmax(0, 1fr); min-height: calc(100dvh - 60px); }
+.cashier-screen section { container-type: inline-size; padding: 16px var(--side) 40px; } /* ukuran total mengikuti lebar bagiannya */
+.waiting { margin-top: 8px; font-size: 34px; font-weight: 700; line-height: 1.15; }
+.waiting .note { margin-top: 8px; font-size: 20px; font-weight: 400; }
+.cashier-screen .order-lines { list-style: none; font-size: clamp(26px, 2.4vw, 36px); font-weight: 700; }
+.cashier-screen li { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; }
+.cashier-screen li small { display: block; color: var(--gray); font-size: 18px; font-weight: 400; }
+.cashier-screen #order-note { margin-top: 8px; font-size: 22px; overflow-wrap: anywhere; }
+.cashier-screen .totals { margin: 12px 0; }
+.cashier-screen .totals div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; }
+.cashier-screen .totals:has(#discount-row[hidden]) div:first-child { display: none; } /* tanpa potongan, subtotal sama dengan total */
+.cashier-screen .total dd { margin-top: 8px; font-size: clamp(48px, 15cqw, 88px); line-height: 1.1; }
+.cashier-screen [data-mic] { min-height: 56px; margin-top: 8px; } /* tingginya tetap saat menjadi tombol utama */
+.cashier-screen .mic-row form { display: flex; gap: 16px; max-width: 600px; margin: 8px 0; }
+.cashier-screen .mic-row input { flex: 1; }
+.cashier-screen .quick-replies { display: grid; justify-items: start; }
+.sent { margin-top: 16px; }
+.sent:has(#sent-reply:empty) { display: none; } /* belum ada balasan */
+#sent-reply { font-size: 40px; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+@media (min-width: 720px) {
+  .cashier-screen { grid-template: auto / minmax(0, 816px) minmax(calc(320px + 2 * var(--side)), 1fr); } /* pesanan paling lebar 816px, sisanya untuk alat balas */
+  .waiting { font-size: 40px; }
+}

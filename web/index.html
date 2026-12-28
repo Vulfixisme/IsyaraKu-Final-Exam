@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IsyaraKu: Pesan dengan Isyarat BISINDO</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <!-- Quicksand hanya untuk angka harga (.price dan dd). Isinya cuma huruf yang dipakai harga. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@700&amp;text=Rp.%E2%88%920123456789&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="topbar sticky" aria-label="Halaman">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="44" height="44"> <span>IsyaraKu <small>Kafe Rumah Ibu</small></span></a>
+    <!-- Ejaan tangan ukuran kecil, tampil setelah menu dipilih dan halaman digulir. -->
+    <div id="spell-bar" class="spell-bar" aria-hidden="true"></div>
+    <a href="index.html" aria-current="page">Beranda</a>
+    <a href="kasir.html">Kasir</a>
+    <a href="belajar.html">Belajar</a>
+    <a href="tentang.html">Tentang</a>
+  </nav>
+  <main>
+    <div class="home-intro">
+      <!-- Setelah sebuah menu diklik, showSpelling() di beranda.js mengganti judul ini dengan foto ejaan tangannya. -->
+      <div id="spell" class="spell">
+        <h1 id="spell-name" aria-live="polite">Pilih menu, lalu isyaratkan ke kamera.</h1>
+        <div id="spell-photos" class="spell-photos" aria-hidden="true"></div>
+      </div>
+      <div>
+        <p>Pesan pakai bahasa isyarat, hemat 5%.</p>
+        <a class="btn primary" href="kasir.html">Pesan pakai isyarat</a>
+      </div>
+    </div>
+    <div id="menu-board" class="menu-board"></div>
+    <footer class="footer">
+      <p>Dibuat oleh Vulfix</p>
+      <p>Foto tangan: Samuel Ady Sanjaya, <a href="https://doi.org/10.17632/ywnjpbcz8m.1">BISINDO Alphabet Image Data</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, dipotong</p>
+    </footer>
+  </main>
+  <script type="module" src="js/beranda.js"></script>
+</body>
+</html>

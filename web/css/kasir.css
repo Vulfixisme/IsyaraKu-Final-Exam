@@ -1,0 +1,126 @@
+/* Susunan halaman Kasir: ejaan, pesanan, alat kasir, dan paket. Warna, huruf, tombol, dan kamera ada di style.css. */
+html { scroll-padding-bottom: 130px; } /* yang difokus tidak tertutup bilah total di HP */
+body { padding-bottom: 130px; }
+@media (max-width: 999px) { body:has(#order-empty:not([hidden])) { padding-bottom: 24px; } } /* belum ada pesanan, bilah totalnya tidak tampil */
+
+/* Subtitle di bawah kamera. Ucapan pelanggan paling bawah, balasan kasir di atasnya. */
+.subtitles { position: absolute; inset: auto 24px 24px; display: flex; flex-direction: column-reverse; gap: 8px; pointer-events: none; }
+.subtitles p { position: static; }
+.spoken { font-size: clamp(20px, calc(1300px / var(--length, 1)), 32px); } /* kalimat panjang mengecil */
+.reply:not(:empty)::before { content: "Kasir: "; }
+/* Kamera ditolak dan pesanan tetap jalan: Coba lagi pindah ke atas, tidak menimpa subtitle atau gambar tangan. */
+body:not([data-main="start"]) #btn-start, .camera-panel:has(.subtitles p:not(:empty)) #btn-start { inset: 16px 0 auto; }
+
+/* Petunjuk, ejaan, dan saran menu */
+.spell-panel, .order-panel, .cashier-panel, .package-panel { padding: 0 var(--side); }
+.spell-panel { order: 1; margin-top: 20px; }
+.kasir-page:not(:has(#spelling:not(:empty), #order-lines li)) .guide { font-size: 26px; font-weight: 700; line-height: 1.2; } /* belum ada ejaan dan pesanan */
+.spelling { margin: 4px 0 12px; font-size: clamp(40px, calc(620px / var(--length, 1)), 64px); font-weight: 700; line-height: 1.05; overflow-wrap: anywhere; } /* nama panjang mengecil */
+.guide:focus { outline: none; box-shadow: none; } /* hanya menerima fokus dari Hapus, bukan tombol */
+.spelling:empty { display: none; }
+.spelling > span, .spelling b:last-of-type { display: inline-block; } /* tiap kata utuh, dan huruf terakhir bisa bergerak */
+.spelling span span { color: var(--guess); }
+.suggestions { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.suggestion:first-child { display: flex; flex: 1 0 100%; align-items: center; justify-content: space-between; }
+/* Selama tangan turun, "Ya, ucapkan" terisi cokelat dari kiri. Begitu penuh, kalimatnya diucapkan sendiri. --wait (0 sampai 1) dari kasir.js. */
+[data-main="add"] .suggestion:first-child { background-image: linear-gradient(90deg, var(--accent) calc(var(--wait, 0) * 125% - 25%), transparent 0); }
+.suggestion:not(:first-child) .price { display: inline-block; margin-left: 8px; font-weight: 400; }
+/* Memilih paket: "Combo" dan Hapus sebaris, supaya daftar paket dan pesanan muat di satu layar. */
+[data-mode="angka"] .spell-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+[data-mode="angka"] .guide { flex: 1 0 100%; }
+[data-mode="angka"] .suggestions { display: none; }
+[data-mode="angka"] :is(.spelling, .actions) { margin: 0; }
+
+/* Paket */
+.package-panel { order: 5; margin-top: 40px; }
+[data-mode="angka"] .package-panel { order: 2; margin-top: 20px; } /* COMBO sudah dieja: daftar paket pindah ke bawah ejaan */
+/* Nama dan harga sebaris, isinya di bawah. Susunannya sama dengan baris di Pesanan. */
+.package { display: grid; grid-template-columns: 1fr auto; align-content: center; column-gap: 12px; width: 100%; min-height: 50px; line-height: 1.15; text-decoration: none; }
+.package strong { text-decoration: underline; text-underline-offset: 3px; }
+.package small { grid-row: 2; grid-column: 1 / -1; margin-top: 2px; color: var(--gray); font-size: 16px; }
+
+/* Pesanan */
+.order-panel { order: 3; margin-top: 36px; }
+.order-panel:has(#order-empty:not([hidden])) :is(.pay, .note) { display: none; } /* kosong: cukup "Belum ada pesanan" */
+.order-lines { list-style: none; }
+.order-lines li { display: grid; grid-template-columns: 1fr auto minmax(84px, max-content); align-items: center; column-gap: 8px; min-height: 44px; }
+.line-name { display: contents; line-height: 1.15; }
+.order-lines .quantity { display: flex; align-items: center; grid-area: 1 / 2; }
+.order-lines .price { grid-area: 1 / 3; }
+.order-lines small { grid-column: 1 / -1; margin: -6px 0 8px; color: var(--gray); font-size: 16px; }
+.order-lines li:has(select) { grid-template-rows: auto 44px; }
+.order-lines li:has(select) :is(.quantity, .price) { grid-row: 1 / 3; }
+.order-lines select { justify-self: start; max-width: 100%; }
+.quantity .btn { font-size: 26px; line-height: 1; text-align: center; text-decoration: none; }
+.quantity strong { min-width: 20px; text-align: center; }
+.order-lines :focus-visible { outline-offset: -3px; box-shadow: none; } /* garis fokus tidak terpotong tepi daftar */
+.order-note .btn { margin-left: 8px; }
+#sign-badge, .totals { margin-top: 6px; }
+.totals:has(#discount-row[hidden]) { display: none; } /* tanpa potongan, subtotal sama dengan total */
+.totals div, .total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; }
+
+/* Total dan Kirim pesanan, menempel di bawah layar HP. */
+.pay { position: fixed; inset: auto 0 0; z-index: 1; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 16px; padding: 8px var(--side) 14px; background: #fff; box-shadow: 0 -12px 12px #fff; }
+.warning { grid-column: 1 / -1; color: var(--bad); font-weight: 700; }
+.order-panel:not(:has(option[value=""]:checked)) .warning { display: none; } /* semua jenis sudah dipilih */
+.total { grid-area: 2 / 1 / 4; display: block; }
+.total dd { font-size: clamp(24px, 7.5vw, 32px); line-height: 1.1; text-align: left; }
+#btn-send { grid-area: 2 / 2 / 4; white-space: nowrap; }
+#btn-new { grid-area: 3 / 2; }
+@media (max-width: 370px) { [data-main="send"] #btn-send { padding: 0 14px; font-size: 18px; } }
+.pay:has(#btn-new:not([hidden])) #btn-send { grid-area: 2 / 2; min-height: 28px; color: var(--ok); font-weight: 700; } /* terkirim */
+
+/* Untuk kasir */
+.cashier-panel { order: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 40px; }
+.cashier-panel h2 { flex: 1 0 100%; }
+#reply-controls, .mic-row { display: contents; }
+#btn-second-screen, .settings { order: 3; } /* di HP, alat balas lebih dulu */
+#reply-controls[hidden] ~ #btn-quick { display: none; }
+.mic-row form { display: flex; flex: 1 0 100%; gap: 16px; }
+.mic-row input { flex: 1; }
+.quick-replies { position: static; display: flex; flex-wrap: wrap; gap: 0 20px; width: auto; height: auto; margin: 0; padding: 0; border: 0; background: #fff; color: inherit; }
+#btn-quick { display: none; } /* di HP semua balasan cepat langsung tampil */
+[data-info] { flex-basis: 100%; }
+
+/* Laptop: kamera 70% di kiri, menu dan pesanan di kanan. Satu layar, tanpa scroll. */
+@media (min-width: 1000px) {
+  .subtitles { inset: auto 72px 32px; }
+  .spoken { font-size: clamp(28px, calc(3000px / var(--length, 1)), 56px); }
+
+  html { scroll-padding: 0; }
+  body { grid-template: "camera nav" auto "camera spell" auto "camera package" auto "camera order" minmax(0, 1fr) "cashier order" minmax(128px, auto) / var(--columns); height: max(100dvh, 600px); padding: 0; }
+
+  .spell-panel { grid-area: spell; margin-top: 12px; }
+  .kasir-page:not(:has(#spelling:not(:empty), #order-lines li)) .guide { font-size: 28px; }
+
+  /* Daftar paket tampil sebelum ada ejaan dan pesanan, lalu tampil lagi setelah COMBO dieja. */
+  .package-panel { grid-area: package; margin-top: 20px; }
+  .kasir-page:not([data-mode="angka"]):has(#spelling:not(:empty), #order-lines li) .package-panel { display: none; }
+
+  .order-panel { grid-area: order; display: flex; flex-direction: column; min-height: 0; margin-top: 24px; padding-bottom: 16px; container-type: inline-size; }
+  /* Hanya daftar ini yang bergulir kalau pesanannya banyak. Bilah gulirnya menempati jarak tepi kanan, jadi harga tidak bergeser. */
+  .order-lines { flex: 0 1 auto; min-height: 44px; margin-right: calc(-1 * var(--side)); overflow: hidden auto; }
+  .order-lines li { width: 100cqw; } /* selebar .order-panel */
+  .pay { position: static; margin-top: auto; padding: 8px 0 4px; box-shadow: none; }
+  .total { grid-area: 2 / 1 / auto / 3; display: flex; gap: 0 16px; margin-bottom: 8px; }
+  .total dt { font-size: 20px; }
+  .total dd { margin-left: auto; font-size: 40px; } /* total yang sangat panjang turun ke baris berikutnya */
+  .pay #btn-send { grid-area: 3 / 1 / auto / 3; min-height: 56px; font-size: 22px; }
+  .pay:has(#btn-new:not([hidden])) #btn-send { grid-area: 3 / 1; min-height: 56px; } /* terkirim: sebaris dengan Pesanan baru */
+  .pay #btn-send:enabled { text-align: center; }
+
+  /* Baris pertama: judul, keterangan, pengaturan. Baris kedua: semua alat balas. */
+  .cashier-panel { grid-area: cashier; gap: 0 24px; margin: 0; padding: 12px var(--side); anchor-name: --cashier; }
+  .cashier-panel h2 { flex: none; }
+  .cashier-panel :is(h2, .note, [data-info]) { order: -1; } /* keterangan di samping judul, jadi tautan di kanan tidak bergeser saat mikrofon mendengar */
+  .cashier-panel .note, [data-info] { flex: 1 1 0; }
+  [data-info]:empty { position: absolute; } /* tidak memakan tempat, tetapi tetap ada untuk pembaca layar */
+  #btn-second-screen, .settings { order: 0; }
+  .cashier-panel::before { content: ""; order: 1; flex-basis: 100%; }
+  .cashier-panel :is([data-mic], .mic-row form, #btn-quick, #btn-discount) { order: 2; }
+  #btn-second-screen { margin-left: auto; }
+  .mic-row form { flex: 1 1 0; }
+  #btn-quick { display: block; anchor-name: --quick; }
+  .quick-replies { position: fixed; inset: auto anchor(--quick right, 0) anchor(--cashier top, 128px) auto; display: none; padding: 8px 24px; border-radius: 20px 20px 0 0; } /* membuka ke atas, di tepi bawah kamera */
+  .quick-replies:popover-open { display: grid; }
+}

@@ -1,0 +1,6 @@
+Foto A.jpg sampai Z.jpg berasal dari dataset milik Samuel Ady Sanjaya (2024),
+"BISINDO Indonesian Sign Language: Alphabet Image Data", Mendeley Data V1.
+https://doi.org/10.17632/ywnjpbcz8m.1
+
+Lisensi: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Perubahan: foto dipotong di sekitar tangan dan diubah ukurannya.

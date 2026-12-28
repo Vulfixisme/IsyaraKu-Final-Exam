@@ -1,0 +1,110 @@
+{
+  "potongan_isyarat": 0.05,
+  "paket": [
+    {"nomor": 1, "isi": ["Aren Latte", "Pancong Keju Cokelat"], "harga": 32700},
+    {"nomor": 2, "isi": ["Levi", "Cireng"], "harga": 32600},
+    {"nomor": 3, "isi": ["Nasi Gila", "Black Tea"], "harga": 34500},
+    {"nomor": 4, "isi": ["Matcha Cream", "Dimsum Original"], "harga": 39900}
+  ],
+  "kategori": [
+    {"nama": "Kopi arabica", "item": [
+      {"nama": "Black", "harga": 18100, "varian": ["Americano", "Long Black"]},
+      {"nama": "White", "harga": 20900, "varian": ["Cappuccino", "Latte"]},
+      {"nama": "White Special", "harga": 21800, "varian": ["Magic", "Oat Latte"]}
+    ]},
+    {"nama": "Klasik", "item": [
+      {"nama": "Moccaccino", "harga": 22700},
+      {"nama": "Bombon", "harga": 18100},
+      {"nama": "Tubruk", "harga": 9000},
+      {"nama": "Tubruk Susu", "harga": 10900}
+    ]},
+    {"nama": "Tambahan", "item": [
+      {"nama": "Extra Shot", "harga": 5400},
+      {"nama": "Oat Milk", "harga": 7200}
+    ]},
+    {"nama": "Andalan rumah", "item": [
+      {"nama": "Levi", "harga": 18100, "ket": "single shot, susu kental manis"},
+      {"nama": "Gravi", "harga": 18100, "ket": "double shot, susu kental manis"},
+      {"nama": "Latte Rumah", "harga": 21800, "ket": "gula aren dan susu kental manis"},
+      {"nama": "Aren Latte", "harga": 21800, "ket": "1,5 shot, gula aren"},
+      {"nama": "Creamy Oaty", "harga": 24500, "ket": "susu oat dan full cream"},
+      {"nama": "Sweet Karma", "harga": 25400, "ket": "karamel dan sirup maple"},
+      {"nama": "Shaken Doppio", "harga": 25400, "ket": "breve latte, brown sugar"}
+    ]},
+    {"nama": "Kopi rasa", "item": [
+      {"nama": "Black Rasa", "harga": 22700, "varian": ["Peach Berry", "Orange Grape", "Vanilla Cloud"]},
+      {"nama": "Latte Rasa", "harga": 23600, "varian": ["Irish", "Caramel", "Pistachio", "Hazelnut"]},
+      {"nama": "Cream Latte", "harga": 25400, "varian": ["Butterscotch", "Salted Caramel", "Tiramisu"]}
+    ]},
+    {"nama": "Segar", "item": [
+      {"nama": "Pop Grape Berry", "harga": 21800},
+      {"nama": "Pop Lychee Lemon", "harga": 21800},
+      {"nama": "Yakult Peachee", "harga": 21800},
+      {"nama": "Yakult Grachee", "harga": 21800},
+      {"nama": "Kapiten", "harga": 17300},
+      {"nama": "Kapiten Susu", "harga": 19000},
+      {"nama": "Kapiten Zest", "harga": 20000}
+    ]},
+    {"nama": "Teh", "item": [
+      {"nama": "Black Tea", "harga": 11800},
+      {"nama": "Tea", "harga": 17200, "varian": ["Peach", "Lychee", "Lemon"]},
+      {"nama": "Black Milk Tea", "harga": 18300},
+      {"nama": "Chai Milk Tea", "harga": 20900}
+    ]},
+    {"nama": "Susu", "item": [
+      {"nama": "Oreo Berries", "harga": 20000},
+      {"nama": "Milky Brown", "harga": 21800},
+      {"nama": "Charcoal Cream", "harga": 20000},
+      {"nama": "Matcha Cream", "harga": 20900},
+      {"nama": "Matcha", "harga": 24500, "varian": ["Pistachio", "Berry"]},
+      {"nama": "Choco Cream", "harga": 22700},
+      {"nama": "Choco", "harga": 25400, "varian": ["Pistachio", "Hazelnut"]}
+    ]},
+    {"nama": "Makan berat", "item": [
+      {"nama": "Nasi Gila", "harga": 22700, "varian": ["Spesial", "Siram", "Chilli Oil"]},
+      {"nama": "Chicken Garlic Soy", "harga": 29000},
+      {"nama": "Chicken Salted Egg", "harga": 29900},
+      {"nama": "Chicken Mentai", "harga": 29900},
+      {"nama": "Beef Ricebowl", "harga": 28100, "varian": ["Blackpepper", "Bulgogi"]},
+      {"nama": "Nasi Teluyam Tabur", "harga": 19000},
+      {"nama": "Chicken Ricebowl", "harga": 22700, "varian": ["Mayo Wijen", "Spicy Mayo"]}
+    ]},
+    {"nama": "Indomie", "item": [
+      {"nama": "Mie Siram Kecap", "harga": 19000},
+      {"nama": "Mie Chilli Oil", "harga": 18100, "ket": "dimsum goreng, sawi, ayam tabur"}
+    ]},
+    {"nama": "Bakmie Hongkong", "item": [
+      {"nama": "Charsiu Asin", "harga": 22700},
+      {"nama": "Charsiu Manis", "harga": 21800},
+      {"nama": "Charsiu Chilli Oil", "harga": 23800}
+    ]},
+    {"nama": "Camilan", "item": [
+      {"nama": "Dimsum Original", "harga": 19000},
+      {"nama": "Dimsum Mentai", "harga": 20900},
+      {"nama": "Wonton Goreng", "harga": 18100},
+      {"nama": "Pisgor", "harga": 16300, "varian": ["Wijen", "Caramel", "Keju"]},
+      {"nama": "Cireng", "harga": 14500},
+      {"nama": "French Fries", "harga": 17200},
+      {"nama": "Wedges Ori", "harga": 18100},
+      {"nama": "Wedges Garlic Parmesan", "harga": 21800},
+      {"nama": "Siomay Goreng", "harga": 18100},
+      {"nama": "Mix Platter", "harga": 23600},
+      {"nama": "Jamur Crispy", "harga": 17200}
+    ]},
+    {"nama": "Kue pancong", "item": [
+      {"nama": "Pancong Original", "harga": 8100},
+      {"nama": "Pancong Keju", "harga": 10000},
+      {"nama": "Pancong Cokelat", "harga": 10000},
+      {"nama": "Pancong Keju Cokelat", "harga": 10900},
+      {"nama": "Pancong Tiramisu", "harga": 11800},
+      {"nama": "Pancong Ovomaltine", "harga": 13600},
+      {"nama": "Pancong Greentea", "harga": 12700},
+      {"nama": "Pancong Keju Maple", "harga": 12700}
+    ]},
+    {"nama": "Topping pancong", "item": [
+      {"nama": "Choco Chip", "harga": 4500},
+      {"nama": "Crumb", "harga": 4500},
+      {"nama": "Es Krim", "harga": 5400}
+    ]}
+  ]
+}

@@ -1,0 +1,376 @@
+# IsyaraKu: Klasifikasi Huruf Bahasa Isyarat Indonesia (BISINDO) untuk Komunikasi Inklusif Menggunakan CNN, MobileNetV2, dan EfficientNetB0
+
+| | |
+|---|---|
+| **Nama** | Hafizh Al Bukhori (Vulfix) |
+| **NIM** | 202310370311097 |
+| **Tema** | Technology (data gambar) |
+| **Dataset** | [BISINDO Indonesian Sign Language: Alphabet Image Data](https://doi.org/10.17632/ywnjpbcz8m.1), Samuel Ady Sanjaya, Mendeley Data V1, CC BY 4.0 |
+| **Repo** | https://github.com/Vulfixisme/IsyaraKu-Final-Exam |
+
+Final Exam Praktikum Machine Learning, Laboratorium Informatika, Universitas Muhammadiyah Malang.
+
+## 1. Project Description
+
+### Latar belakang
+Pelanggan Tuli yang memesan di kafe sering harus menulis atau menunjuk menu, karena kasirnya tidak paham BISINDO. IsyaraKu membaca huruf BISINDO dari kamera, menyusunnya menjadi nama menu, lalu mengucapkannya untuk kasir. Jawaban kasir kembali ke pelanggan sebagai teks.
+
+### Tujuan
+1. Mengenali 26 huruf BISINDO dari gambar tangan.
+2. Membandingkan CNN yang dilatih dari nol dengan dua model transfer learning.
+3. Memeriksa bagian gambar yang dipakai model lewat Grad-CAM.
+4. Menjalankan model di browser, tanpa mengirim gambar kamera ke server.
+
+### Isi web
+- **Beranda:** daftar menu Kafe Rumah Ibu. Klik satu menu untuk melihat ejaan tangannya.
+- **Kasir:** pelanggan memesan dengan isyarat. Hasilnya tampil di kamera seperti subtitle film dan diucapkan untuk kasir.
+- **Belajar:** tirukan contoh huruf, lalu lihat apakah isyaratnya sudah tepat.
+- **Tentang:** tahapan pembuatan, grafik pelatihan, hasil, Grad-CAM, catatan, dan lisensi.
+
+### Dataset
+
+| Bagian | HP pemotret | Foto asli | Foto augmentasi | Jumlah |
+|---|---|---|---|---|
+| Train | 29 | 3.292 | 13.168 | 16.460 |
+| Validation | 7 | 640 | Tidak ada | 640 |
+| Test | 7 | 650 | Tidak ada | 650 |
+| **Total** | **43** | **4.582** | **13.168** | **17.750** |
+
+Dataset berisi 4.767 foto. Sebanyak 185 foto dilewati karena MediaPipe tidak menemukan tangan di dalamnya.
+
+- **Pembagian per HP.** Semua foto dari satu HP masuk ke satu bagian saja, supaya model diuji dengan tangan dan latar yang belum pernah dilihatnya.
+- **Crop.** MediaPipe mencari sampai dua tangan. Gabungan areanya dibuat persegi, diberi margin 25%, lalu diperkecil ke 224 × 224.
+- **Augmentasi 1:4, hanya untuk train.** Validation dan test seluruhnya foto asli. Saat training, foto train juga diubah acak di setiap epoch tanpa menambah jumlah file. Zoom, geser, rotasi ±15°, kecerahan, dan kontras. Flip horizontal tidak dipakai, karena menukar tangan kiri dan kanan bisa mengubah isyarat.
+
+### Tahapan pembuatan
+
+| Tahap | Yang dikerjakan | Hasil |
+|---|---|---|
+| 1. Dataset | Memeriksa jumlah foto per huruf dan HP pemotretnya | 4.767 foto, 180 sampai 184 per huruf |
+| 2. Preprocessing | Crop tangan, resize, lalu pembagian per HP | 4.582 foto terpakai |
+| 3. Augmentasi | Menambah variasi foto train dengan rasio 1:4 | Train menjadi 16.460 foto |
+| 4. CNN custom | Merancang dan melatih model dari nol | Akurasi validation 88,3% |
+| 5. Transfer learning | Melatih MobileNetV2 dan EfficientNetB0 | Akurasi validation 95,3% dan 95,8% |
+| 6. Evaluasi | Menguji model akhir pada foto test | EfficientNetB0 terbaik, 95,4% |
+| 7. Grad-CAM | Memeriksa bagian gambar yang dilihat model | Pada tebakan yang benar, model melihat tangan |
+| 8. Export | Mengubah model Keras menjadi TensorFlow.js | 7,4 sampai 15,6 MB per model |
+| 9. Web | Membuat Beranda, Kasir, Belajar, dan Tentang dengan HTML, CSS, dan JavaScript | Berjalan di browser tanpa backend |
+| 10. Uji webcam | Mencoba web dengan kamera laptop | Wajah mengacaukan tebakan, jadi web menutupnya |
+| 11. Deploy | Memasang web di Skalo.id lewat GitHub, dengan `Dockerfile` | [Sudah online](https://isyaraku.cgk.apps.skalo.cloud) |
+
+Tahap 2 sampai 7 dikerjakan dua kali. Setelah versi pertama selesai, deteksi tangan diperbaiki sehingga foto dengan dua tangan terbaca naik dari 2.157 menjadi 2.757, lalu ketiga model dilatih ulang.
+
+## 2. Installation Steps
+
+Yang dibutuhkan: Python 3.10 sampai 3.12, Git, Google Chrome, webcam, dan internet (untuk memuat TensorFlow.js dan MediaPipe).
+
+### Menjalankan web
+```bash
+git clone https://github.com/Vulfixisme/IsyaraKu-Final-Exam.git
+cd IsyaraKu-Final-Exam
+pip install pdm
+pdm install
+pdm run web
+```
+Buka `http://localhost:8000` di Chrome, pilih **Kasir** atau **Belajar**, tekan **Mulai kamera**, lalu izinkan kamera. Tombol **Balas dengan suara** juga meminta izin mikrofon.
+
+### Cara pemakaian
+
+**Memesan di Kasir**
+
+![Halaman Kasir setelah LEVI dieja. Hurufnya tampil di kamera, dan tombol Ya, tambah muncul di kanan](docs/screenshots/kasir.png)
+
+Contoh: pelanggan baru selesai mengeja LEVI. Menu Levi muncul di kanan, tinggal tekan **Ya, tambah**.
+
+1. **Nyalakan kamera.** Tekan **Mulai kamera**, lalu angkat tangan setinggi dada, di bawah dagu.
+2. **Eja menu.** Tahan tiap huruf 1 detik, tanpa spasi. `LEVI` menjadi Levi, `ESKRIM` menjadi Es Krim. Untuk huruf dobel, turunkan tangan sebentar sebelum huruf kedua.
+3. **Tambahkan ke pesanan.** Tekan **Ya, tambah** begitu nama menunya benar. Kalau menunya punya beberapa jenis, seperti Nasi Gila, pilih jenisnya di Pesanan.
+4. **Pesan combo.** Eja `COMBO` atau `PAKET`, turunkan tangan, lalu angkat 1 sampai 4 jari sesuai nomor combonya. Menu dan combo boleh diawali kata pembuka, misalnya `SAYAMAULEVI` atau `SAYAMAUCOMBO`.
+5. **Pakai kalimat siap ucap.** Eja awal kalimatnya, misalnya `SAYA`, sampai muncul "Saya mau pesan". Turunkan tangan 3 detik, lalu web mengucapkannya sendiri. Untuk kalimat lain, lanjut mengeja atau pilih dari daftar. Spasinya mengikuti kalimat itu, dan kalimat tidak masuk ke pesanan. Daftar kalimatnya ada di `web/js/kalimat.js`.
+6. **Cek jumlah.** Setiap menu masuk dengan jumlah 1. Kasir menanyakan jumlahnya ke pelanggan, lalu mengubahnya dengan tombol **+** dan **−**.
+7. **Kirim pesanan.** Tekan **Kirim pesanan**. Web mengucapkan isi pesanan dan menuliskannya di kamera.
+8. **Baca balasan kasir.** Kasir membalas dengan suara, ketikan, atau jawaban cepat, juga dari layar kedua. Balasannya tampil di kamera dengan awalan "Kasir:".
+9. **Beri potongan.** Pesanan yang memakai isyarat mendapat potongan 5% setelah kasir menyetujuinya.
+
+**Berlatih di Belajar**
+
+![Halaman Belajar setelah satu huruf ditirukan dengan tepat](docs/screenshots/belajar.png)
+
+1. Pilih huruf di bawah kamera, lalu tekan **Mulai kamera**.
+2. Tirukan foto contohnya dan tahan 1 detik.
+3. Kalau muncul tulisan "Tepat", tekan **Huruf berikutnya**. Huruf yang sudah tepat diberi tanda centang.
+
+**Mengganti model:** buka **Pengaturan kamera**, lalu pilih EfficientNetB0, MobileNetV2, atau CNN custom.
+
+### Melatih ulang model
+1. Unduh dataset dari tautan di atas. Ekstrak ke `data/raw/`, satu folder per huruf (`A` sampai `Z`).
+2. Jalankan `pdm run kernel` sekali.
+3. Buka `notebooks/isyaraku.ipynb`, pilih kernel **Python (isyaraku)**, lalu jalankan selnya dari atas.
+
+### Perintah lain
+
+| Perintah | Fungsi |
+|---|---|
+| `pdm run check` | Memeriksa isi dataset |
+| `pdm run export` | Mengubah model Keras menjadi TensorFlow.js |
+| `pdm run uji` | Membuka server uji webcam di `http://localhost:8001/uji.html` |
+
+## 3. Model Description
+
+Ketiga model menerima gambar 224 × 224 × 3 dan memilih satu dari 26 huruf. Normalisasi piksel ada di dalam model, jadi web cukup mengirim piksel 0 sampai 255.
+
+| | CNN custom | MobileNetV2 | EfficientNetB0 |
+|---|---|---|---|
+| Cara belajar | Dari nol | Transfer learning ImageNet | Transfer learning ImageNet |
+| Ekstraksi fitur | 5 blok Conv2D (32, 64, 128, 192, 256 filter) | MobileNetV2 tanpa lapisan atas | EfficientNetB0 tanpa lapisan atas |
+| Klasifikasi | GAP, Dense 256, Dropout 0,5, softmax 26 | GAP, Dropout 0,3, softmax 26 | GAP, Dropout 0,3, softmax 26 |
+| Parameter | 1.949.562 | 2.291.290 | 4.082.877 |
+| Learning rate (Adam) | 1e-3 | 1e-3, lalu 1e-4 | 1e-3, lalu 1e-4 |
+| Epoch maksimal | 120 | 15 + 30 | 15 + 30 |
+| Peran | Pembanding, bisa dipilih di web | Pilihan ringan di web | Pilihan awal di web |
+
+Setiap blok CNN berisi dua kali Conv2D, BatchNorm, dan ReLU, lalu MaxPool dan Dropout. MobileNetV2 dan EfficientNetB0 dilatih dua tahap: bagian klasifikasi lebih dulu, kemudian seluruh jaringan dengan learning rate kecil dan BatchNorm tetap beku. Semua model memakai batch 32, label smoothing 0,1, dan early stopping.
+
+**Di web**, ketiga model bisa dipilih dan berjalan lewat TensorFlow.js. Web mencari tangan dengan MediaPipe, memotongnya seperti saat training, dan menutup wajah dengan warna abu-abu sebelum gambar dibaca model. Wajah juga tidak dibaca sebagai tangan.
+
+## 4. Results and Analysis
+
+### Grafik pelatihan
+Garis biru adalah data train, garis oranye data validation. Awalan `p2` di judul grafik berarti percobaan kedua, yaitu model akhir.
+
+**CNN custom**
+
+![Accuracy dan loss CNN custom](reports/history_p2_cnn.png)
+
+**MobileNetV2**
+
+![Accuracy dan loss MobileNetV2](reports/history_p2_mobilenet.png)
+
+**EfficientNetB0**
+
+![Accuracy dan loss EfficientNetB0](reports/history_p2_efficientnet.png)
+
+| | CNN custom | MobileNetV2 | EfficientNetB0 |
+|---|---|---|---|
+| Epoch yang dijalankan | 77 | 11 + 18 | 14 + 16 |
+| Epoch terbaik | 62 | 7 + 12 | 10 + 10 |
+| Waktu (GPU RTX 4050 Laptop) | 130 menit | 22 menit | 25 menit |
+| Accuracy train di epoch terbaik | 98,9% | 99,9% | 99,9% |
+| Accuracy validation di epoch terbaik | 88,3% | 95,3% | 95,6% |
+
+Accuracy EfficientNetB0 menjadi 95,8% saat dihitung ulang setelah training, beda satu foto dari catatan training.
+
+- **Fine-tuning paling berpengaruh.** Di garis putus-putus, seluruh jaringan mulai dilatih dan accuracy validation MobileNetV2 dan EfficientNetB0 langsung naik.
+- **Ketiga model overfitting.** Garis train mendekati 100%, sedangkan garis validation berhenti lebih rendah. Jarak terbesar ada di CNN.
+- **Loss validation mendatar di akhir,** tidak naik lagi, jadi early stopping menghentikan training sebelum model memburuk.
+
+### Pengaruh augmentasi (640 foto validation)
+
+| Model | Tanpa augmentasi | Augmentasi 1:4 | Kenaikan |
+|---|---|---|---|
+| CNN custom | 80,2% | 88,3% | 8,1 poin |
+| MobileNetV2 | 92,0% | 95,3% | 3,3 poin |
+| EfficientNetB0 | 92,0% | 95,8% | 3,8 poin |
+
+CNN paling terbantu karena harus mempelajari semua fitur dari sekitar 127 foto per huruf. Dua model lain sudah membawa fitur dari ImageNet.
+
+### Hasil akhir (650 foto test)
+
+| | CNN custom | MobileNetV2 | EfficientNetB0 |
+|---|---|---|---|
+| Accuracy | 89,4% | 94,6% | **95,4%** |
+| Precision (macro) | 90,0% | 94,8% | **95,5%** |
+| Recall (macro) | 89,6% | 94,7% | **95,4%** |
+| F1-score (macro) | 89,5% | 94,7% | **95,4%** |
+| Loss | 0,473 | 0,323 | **0,285** |
+| Foto yang salah | 69 | 35 | **30** |
+| Inferensi per gambar (CPU) | **16 ms** | 18 ms | 37 ms |
+| Ukuran model di web | **7,4 MB** | 8,7 MB | 15,6 MB |
+| FPS di browser | **14 sampai 16** | 13 sampai 15 | 12 sampai 14 |
+
+EfficientNetB0 paling akurat, jadi web memakainya sejak awal. MobileNetV2 hanya terpaut 5 foto dan ukuran unduhannya sekitar setengahnya. FPS diukur di satu laptop dengan kamera tiruan 640 × 480.
+
+Ketiga model masih overfitting. Semuanya benar 100% di foto train asli, sedangkan di test turun 10,6 poin (CNN), 5,4 poin (MobileNetV2), dan 4,6 poin (EfficientNetB0).
+
+### Analisis ketiga model
+
+| | CNN custom | MobileNetV2 | EfficientNetB0 |
+|---|---|---|---|
+| Foto yang salah | 69 dari 650 | 35 dari 650 | **30 dari 650** |
+| Huruf yang tidak pernah salah | 4 | **11** | 8 |
+| F1 terendah | Y (0,75), N (0,78), L (0,81) | N (0,82), M (0,86), Y (0,86) | D (0,89), A (0,91), P (0,92) |
+| Kesalahan terbanyak | M dan N tertukar 8 kali, R terbaca L 4 kali | N terbaca M 6 kali | Paling banyak 2 kali per pasangan huruf |
+| Salah di huruf dua tangan, keduanya terdeteksi | 8,3% | 5,2% | **4,6%** |
+| Salah di huruf dua tangan, hanya satu terdeteksi | 23,9% | 15,5% | **9,9%** |
+
+Kalau tangan kedua tidak terdeteksi, sebagian isyarat terpotong dari gambar. Kesalahan ketiga model naik lebih dari dua kali lipat, jadi deteksi tangan ikut menentukan hasilnya.
+
+**CNN custom**
+
+![Confusion matrix CNN custom pada 650 foto test](reports/cm_cnn.png)
+
+- Kesalahannya menyebar ke 22 huruf. Y paling sulit: 9 dari 27 foto salah, dan tebakannya terbagi ke enam huruf lain.
+- CNN terlalu sering menebak L. Delapan foto R, Y, dan U terbaca L.
+
+**MobileNetV2**
+
+![Confusion matrix MobileNetV2 pada 650 foto test](reports/cm_mobilenet.png)
+
+- Sebelas huruf tidak pernah salah, paling banyak di antara ketiga model.
+- Titik lemahnya N. Enam dari 26 foto N terbaca M.
+
+**EfficientNetB0**
+
+![Confusion matrix EfficientNetB0 pada 650 foto test](reports/cm_efficientnet.png)
+
+- Kesalahannya paling merata. Tidak ada pasangan huruf yang tertukar lebih dari dua kali.
+- M dan N paling jarang tertukar: 4 kali, sedangkan di CNN dan MobileNetV2 masing-masing 8 kali.
+
+### Huruf yang sering tertukar
+
+| Huruf asli | Terbaca | CNN | MobileNetV2 | EfficientNetB0 | Dugaan penyebab |
+|---|---|---|---|---|---|
+| N | M | 4 | 6 | 2 | Bedanya hanya dua atau tiga jari yang menempel di telapak |
+| M | N | 4 | 2 | 2 | Sama seperti baris di atas |
+| R | L | 4 | 0 | 1 | Hampir hanya terjadi di CNN |
+| S | C | 2 | 1 | 2 | Tangan kedua tidak terdeteksi, sisanya mirip C |
+| P | D | 2 | 1 | 2 | Sama-sama satu jari tegak yang bertemu tangan melengkung |
+
+- **Huruf termudah:** X dan W, dengan rata-rata F1 ketiga model 0,99.
+- **Huruf tersulit:** N (0,84), Y (0,85), dan M (0,87).
+
+### Grad-CAM
+Grad-CAM mewarnai area yang paling memengaruhi tebakan. Merah berarti paling berpengaruh. Setiap gambar berisi dua tebakan benar dan dua tebakan salah.
+
+**CNN custom**
+
+![Grad-CAM CNN custom, dua tebakan benar dan dua tebakan salah](reports/gradcam_cnn.png)
+
+- **N terbaca M (66%):** CNN melihat dua jari yang menempel di telapak, tetapi salah membaca jumlahnya.
+- **Z terbaca J (20%):** area merah jatuh di ujung jari dan tanaman di belakangnya, jadi latar yang ramai kemungkinan ikut mengganggu.
+
+**MobileNetV2**
+
+![Grad-CAM MobileNetV2, dua tebakan benar dan dua tebakan salah](reports/gradcam_mobilenet.png)
+
+- **M terbaca N (87%) dan N terbaca M (83%):** area merah sudah tepat di jari yang menempel. Jumlah jarinya salah dibaca ke dua arah.
+
+**EfficientNetB0**
+
+![Grad-CAM EfficientNetB0, dua tebakan benar dan dua tebakan salah](reports/gradcam_efficientnet.png)
+
+- **M terbaca N (84%):** polanya sama dengan dua model lain.
+- **Y terbaca L (57%):** jari tangan kedua yang menyilang hampir tidak diperhatikan. Tanpa jari itu, bentuknya memang mirip L.
+
+**Yang sama di ketiga model**
+- Pada tebakan yang benar, model melihat tangan, bukan latar. Pada C dan U, ruang di dalam lengkungan tangan ikut menyala.
+- M dan N tertukar walaupun model melihat tempat yang benar.
+- Yakin belum tentu benar. Tebakan M dan N yang salah tadi punya keyakinan 66% sampai 87%. Persentase di web adalah tingkat keyakinan model.
+
+### Uji webcam: sebelum dan sesudah wajah ditutup
+Foto training tidak berisi wajah. Di webcam, wajah pengguna sering masuk ke crop dan mengacaukan tebakan. Setelah penyebab ini ditemukan, web menutup wajah dengan warna abu-abu dan tidak membacanya sebagai tangan.
+
+| Uji langsung | Sebelum (84 percobaan) | Sesudah (29 percobaan) |
+|---|---|---|
+| EfficientNetB0 benar | 44 (52%) | 29 (100%) |
+| MobileNetV2 benar | 48 (57%) | 26 (90%) |
+| CNN custom benar | 42 (50%) | 27 (93%) |
+| Huruf benar tampil di layar | 28 (33%) | 27 (93%) |
+
+Setiap percobaan mengambil tiga gambar dan dihitung benar kalau minimal dua terbaca benar. Ketiga model membaca gambar yang sama, dan huruf di layar berasal dari EfficientNetB0. CNN dipasang di web setelah uji ini, jadi angkanya dihitung dari gambar yang tersimpan. Huruf hanya tampil kalau keyakinannya minimal 50%.
+
+Uji kedua lebih pendek dan posisi tangannya lebih teratur, jadi kenaikannya tidak semuanya berasal dari penutup wajah. Untuk memisahkannya, 84 foto uji pertama diputar ulang di web sebagai simulasi kamera:
+
+| Foto yang sama, 84 huruf | Wajah terlihat | Wajah ditutup |
+|---|---|---|
+| EfficientNetB0 benar | 45 (54%) | 76 (90%) |
+| MobileNetV2 benar | 54 (64%) | 75 (89%) |
+| CNN custom benar | 40 (48%) | 73 (87%) |
+
+Hasil per foto ada di [reports/simulasi_webcam.csv](reports/simulasi_webcam.csv).
+
+Yang belum teratasi: EfficientNetB0 menebak R dan Y dengan benar, tetapi keyakinannya di bawah 50%, jadi hurufnya tidak tampil. MobileNetV2 masih salah membaca J, X, dan Y, sedangkan CNN salah membaca I dan R.
+
+Uji ketiga memakai ketiga model sekaligus pada 25 percobaan. EfficientNetB0 benar 25, MobileNetV2 23, dan CNN 22. Kalau hanya dihitung yang keyakinannya minimal 50%, hasilnya 22, 21, dan 19. R masih paling sulit di ketiga model.
+
+### Kesimpulan
+
+**Dari setiap analisis**
+
+| Analisis | Kesimpulan |
+|---|---|
+| Grafik pelatihan | Fine-tuning paling menaikkan accuracy. Ketiga model overfitting, paling besar di CNN |
+| Augmentasi | Accuracy validation naik di ketiga model, 3,3 sampai 8,1 poin. CNN paling terbantu |
+| Hasil test | Transfer learning mengalahkan CNN dari nol. EfficientNetB0 terbaik dengan accuracy 95,4% |
+| Huruf yang tertukar | M dan N paling sering tertukar, karena bedanya hanya satu jari |
+| Deteksi tangan | Kesalahan naik lebih dari dua kali lipat kalau tangan kedua tidak terdeteksi |
+| Grad-CAM | Ketiga model melihat tangan. M dan N salah karena jumlah jarinya, bukan karena model melihat tempat yang salah |
+| Uji webcam | Wajah mengacaukan tebakan. Setelah wajah ditutup, tebakan benar naik dari 48–64% menjadi 87–90% pada foto yang sama |
+
+**Untuk setiap model**
+
+| | CNN custom | MobileNetV2 | EfficientNetB0 |
+|---|---|---|---|
+| Kelebihan | Paling kecil dan paling cepat | Hanya 5 foto di bawah yang terbaik, dengan unduhan sekitar setengahnya | Paling akurat, dan overfitting-nya paling kecil |
+| Kekurangan | Paling banyak salah, dan overfitting-nya paling besar | Paling sering membaca N sebagai M | Paling besar dan paling lambat |
+| Kesimpulan | Cocok sebagai pembanding | Cocok untuk perangkat atau internet yang lambat | Dipakai sebagai pilihan awal di web |
+
+**Kesimpulan akhir:** EfficientNetB0 menjadi model utama IsyaraKu. Model ini paling akurat pada foto test (95,4%) dan benar di semua 25 percobaan uji webcam terakhir. Yang masih perlu diperbaiki adalah M dan N yang tertukar, serta R yang keyakinannya rendah di webcam.
+
+## 5. Live Demo Link
+
+**https://isyaraku.cgk.apps.skalo.cloud**
+
+Pakai Google Chrome, izinkan kamera, dan pastikan tangan terlihat utuh di gambar. Saat **Mulai kamera** ditekan pertama kali, browser mengunduh model sekitar 16 MB, jadi tunggu sebentar.
+
+## Catatan
+
+### Supaya isyarat mudah terbaca
+- Nyalakan lampu di depan, bukan di belakang.
+- Pegang tangan di depan dada. Jari yang berada di depan wajah bisa ikut tertutup penutup wajah.
+- Untuk memilih combo, eja COMBO. Kata PAKET juga bisa, tetapi memuat huruf K yang lebih sulit terbaca.
+- Tahan isyarat sampai lingkaran di sekitar huruf penuh.
+
+### Tentang web
+- Gambar kamera diproses di browser dan tidak dikirim ke server.
+- Balasan suara kasir diproses layanan Google lewat Chrome, jadi butuh internet.
+- Suara Indonesia bergantung pada suara yang tersedia di Chrome dan Windows.
+- Harga menu hanya contoh.
+
+### Keterbatasan web
+- **Jumlah porsi belum bisa diisyaratkan.** Setiap menu masuk dengan jumlah 1, lalu kasir mengubahnya dengan tombol **+** dan **−**.
+- **Web baru mengenal huruf, belum isyarat kata.** Percakapan BISINDO memakai isyarat kata, jadi mengeja lebih lambat. Setiap huruf perlu ditahan 1 detik.
+- **Satu huruf yang salah membuat menu tidak ditemukan.** Pelanggan perlu menekan **Hapus**, lalu mengulang huruf itu.
+- **Layar masih perlu disentuh** untuk menambah menu, memilih jenisnya, dan mengirim pesanan.
+- **Angka hanya terbaca setelah `COMBO` atau `PAKET`, dari 1 sampai 4.** Satu jari bentuknya sama dengan I, dan dua jari sama dengan V.
+- **Layar kasir harus dibuka di browser yang sama.** Belum bisa di HP atau komputer lain.
+- **Pesanan tidak disimpan.** Datanya hilang setelah **Pesanan baru** ditekan atau halaman ditutup. Web belum terhubung ke pembayaran.
+
+### Keterbatasan penelitian
+- **Uji webcam baru melibatkan satu orang**, di satu tempat, dengan cahaya biasa. Web belum dicoba oleh pelanggan Tuli.
+- **Bentuk isyarat BISINDO bisa berbeda antar daerah.** Model hanya belajar dari bentuk huruf di dataset ini.
+- **Model lebih sering salah pada gambar yang buram atau berbintik**, misalnya di ruangan gelap.
+- **Satu HP dianggap satu orang**, karena dataset tidak mencatat identitas pemotret. Samsung A21S (validation) dan A23 (test) kemungkinan milik orang yang sama.
+- **Sebagian foto Vivo V23 memakai jepretan yang sama dengan latar diganti.** HP ini menyumbang 104 dari 650 foto test, jadi akurasi test bisa sedikit terlalu tinggi.
+- **Akurasi test hanya menghitung foto yang tangannya terdeteksi.** Sebanyak 51 dari 701 foto test dilewati.
+- **Model hanya membaca isyarat diam.** J dan Z yang memakai gerakan dikenali dari satu posisi saja.
+
+## Referensi
+1. Sanjaya, S. A. (2024). *BISINDO Indonesian Sign Language: Alphabet Image Data* (V1) [Dataset]. Mendeley Data. https://doi.org/10.17632/ywnjpbcz8m.1
+2. Sandler, M., Howard, A., Zhu, M., Zhmoginov, A., & Chen, L.-C. (2018). *MobileNetV2: Inverted Residuals and Linear Bottlenecks.* CVPR.
+3. Tan, M., & Le, Q. V. (2019). *EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks.* ICML.
+4. Selvaraju, R. R., dkk. (2017). *Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization.* ICCV.
+5. Zhang, F., dkk. (2020). *MediaPipe Hands: On-device Real-time Hand Tracking.* arXiv:2006.10214.
+6. Bazarevsky, V., dkk. (2019). *BlazeFace: Sub-millisecond Neural Face Detection on Mobile GPUs.* arXiv:1907.05047.
+7. [TensorFlow.js](https://www.tensorflow.org/js) dan [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API).
+
+## Lisensi
+
+| Bagian | Lisensi |
+|---|---|
+| Kode | [MIT](LICENSE), © 2026 Hafizh Al Bukhori |
+| Dataset dan foto tangan | Samuel Ady Sanjaya, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Foto dipotong di sekitar tangan dan diubah ukurannya |
+| Font Atkinson Hyperlegible dan Quicksand | [SIL Open Font License 1.1](web/assets/font/OFL.txt) |
+| TensorFlow.js dan MediaPipe (termasuk detektor wajah) | Apache License 2.0 |
+
+Nama, logo, dan menu Kafe Rumah Ibu dipakai sebagai contoh kasus dan tidak termasuk lisensi MIT.

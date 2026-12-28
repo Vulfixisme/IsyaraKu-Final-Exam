@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layar Kasir | IsyaraKu</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <!-- Quicksand hanya untuk angka harga (.price dan dd). Isinya cuma huruf yang dipakai harga. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@700&amp;text=Rp.%E2%88%920123456789&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-main="reply">
+  <header class="topbar sticky">
+    <p class="brand"><img src="assets/logo.svg" alt="" width="44" height="44"> <span>IsyaraKu <small>Kafe Rumah Ibu</small></span></p>
+  </header>
+  <main class="cashier-screen">
+    <h1 class="sr-only">Layar kasir</h1>
+    <section aria-labelledby="h-order">
+      <h2 id="h-order">Pesanan</h2>
+      <div id="waiting" class="waiting">
+        <p>Belum ada pesanan</p>
+        <p class="note">Biarkan halaman Kasir di layar pelanggan tetap terbuka.</p>
+      </div>
+      <div id="order" aria-live="polite" hidden>
+        <ul id="order-lines" class="order-lines"></ul>
+        <p id="order-note" hidden>Catatan: <strong id="order-note-text"></strong></p>
+        <dl class="totals">
+          <div><dt>Subtotal</dt><dd id="subtotal"></dd></div>
+          <div id="discount-row" hidden><dt>Potongan isyarat 5%</dt><dd id="discount"></dd></div>
+          <div class="total"><dt>Total</dt><dd id="total"></dd></div>
+        </dl>
+        <button id="btn-discount" type="button" class="btn">Beri potongan isyarat 5%</button>
+      </div>
+    </section>
+    <section aria-labelledby="h-reply">
+      <h2 id="h-reply">Balas</h2>
+      <div id="reply-controls"></div>
+      <div class="sent">
+        <p class="note">Balasan terakhir:</p>
+        <p id="sent-reply"></p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="js/layar-kasir.js"></script>
+</body>
+</html>

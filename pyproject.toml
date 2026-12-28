@@ -1,0 +1,39 @@
+[project]
+name = "isyaraku"
+version = "0.1.0"
+description = "Aplikasi web belajar dan komunikasi bahasa isyarat BISINDO berbasis deep learning"
+authors = [{ name = "Hafizh Al Bukhori" }]
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "tensorflow>=2.15",
+    "mediapipe>=0.10",
+    "opencv-python>=4.8",
+    "pillow>=10.0",
+    "numpy",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "matplotlib>=3.7",
+    "seaborn>=0.13",
+    "pillow-heif>=0.16",
+]
+
+[tool.pdm]
+distribution = false
+
+# Jalankan dengan: pdm run <nama>
+[tool.pdm.scripts]
+kernel = "python -m ipykernel install --sys-prefix --name isyaraku --display-name 'Python (isyaraku)'"
+check = "python src/check_dataset.py"
+export = "python src/export_tfjs.py"
+webcam = "python src/uji_webcam.py"
+foto = "python src/ambil_foto.py"
+web = "python -m http.server 8000 --directory web"
+uji = "python src/server_uji.py"
+
+[dependency-groups]
+notebook = [
+    "ipykernel>=7.3.0",
+    "nbconvert>=7.17.2",
+]
