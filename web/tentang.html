@@ -21,6 +21,8 @@
       <h1>Bagaimana IsyaraKu dibuat</h1>
       <p>IsyaraKu membaca 26 huruf BISINDO dari kamera, menyusunnya menjadi pesanan, lalu mengucapkannya untuk kasir.</p>
       <nav class="contents" aria-label="Isi halaman">
+        <a href="#masalah">Masalah dan dataset</a>
+        <a href="#syarat">Syarat modul</a>
         <a href="#pemakaian">Cara pemakaian</a>
         <a href="#kalimat">Kalimat</a>
         <a href="#tahapan">Tahapan pembuatan</a>
@@ -28,10 +30,48 @@
         <a href="#grafik">Grafik pelatihan</a>
         <a href="#hasil">Hasil</a>
         <a href="#gradcam">Grad-CAM</a>
+        <a href="#kesimpulan">Kesimpulan</a>
         <a href="#catatan">Catatan</a>
         <a href="#lisensi">Lisensi</a>
       </nav>
     </div>
+
+    <section id="masalah" aria-labelledby="h-problem">
+      <h2 id="h-problem">Masalah dan dataset</h2>
+      <div class="halves">
+        <div>
+          <h3>Masalah yang diselesaikan</h3>
+          <p>Pelanggan Tuli yang memesan di kafe sering harus menulis atau menunjuk menu, karena kasirnya tidak paham BISINDO. IsyaraKu membaca isyarat huruf dari kamera, menyusunnya menjadi pesanan, lalu mengucapkannya. Jawaban kasir kembali ke pelanggan sebagai teks.</p>
+        </div>
+        <div>
+          <h3>Dataset yang dipakai</h3>
+          <p><a href="https://doi.org/10.17632/ywnjpbcz8m.1">BISINDO Alphabet Image Data</a> dari Mendeley Data, dibuat Samuel Ady Sanjaya (2024). Dataset ini cocok karena:</p>
+          <ul>
+            <li>Isinya lengkap, 26 huruf BISINDO dari A sampai Z.</li>
+            <li>Jumlahnya seimbang, 180 sampai 184 foto per huruf.</li>
+            <li>Fotonya dari 43 HP, jadi model bisa diuji dengan HP yang tidak dipakai saat training.</li>
+            <li>Lisensinya CC BY 4.0, boleh dipakai dengan menyebut pembuatnya.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="syarat" aria-labelledby="h-criteria">
+      <h2 id="h-criteria">Syarat modul</h2>
+      <table class="results criteria">
+        <thead><tr><td></td><th scope="col">Syarat</th><th scope="col">IsyaraKu</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Jumlah gambar</th><td>5.000, atau minimal 3.000</td><td>4.582 foto asli, 17.750 dengan augmentasi</td></tr>
+          <tr><th scope="row">Kelas</th><td>Minimal 3</td><td>26 huruf</td></tr>
+          <tr><th scope="row">Augmentasi</th><td>Maksimal 1:4</td><td>1:4, hanya foto train</td></tr>
+          <tr><th scope="row">Model</th><td>Minimal 2</td><td>3: CNN custom, Mobile<wbr>NetV2, Efficient<wbr>NetB0</td></tr>
+          <tr><th scope="row">Analisis</th><td>Accuracy, F1-score, dan lainnya</td><td>Accuracy, precision, recall, F1-score, confusion matrix</td></tr>
+          <tr><th scope="row">Fitur tambahan</th><td>Misalnya Grad-CAM</td><td>Grad-CAM, kamera langsung, dan suara</td></tr>
+          <tr><th scope="row">Web</th><td>Sudah di-deploy</td><td>Tensor<wbr>Flow.js, online di Skalo.id</td></tr>
+          <tr><th scope="row">Dokumentasi</th><td>GitHub dan README</td><td><a href="https://github.com/Vulfixisme/IsyaraKu-Final-Exam">Repo di GitHub</a> dengan README 5 bagian</td></tr>
+        </tbody>
+      </table>
+    </section>
 
     <section id="pemakaian" aria-labelledby="h-usage">
       <h2 id="h-usage">Cara pemakaian</h2>
@@ -252,6 +292,28 @@
           <figure><img src="assets/gradcam/salah-m-n.jpg" alt="Foto huruf M dan peta panasnya. Merah berada di jari yang menempel di telapak." width="310" height="628" loading="lazy"><figcaption><b>M dibaca N</b> Yakin 84%. Tempatnya benar, tetapi jumlah jarinya salah dihitung.</figcaption></figure>
           <figure><img src="assets/gradcam/salah-y-l.jpg" alt="Foto huruf Y dan peta panasnya. Merah hanya berada di satu tangan." width="310" height="628" loading="lazy"><figcaption><b>Y dibaca L</b> Yakin 57%. Jari tangan kedua hampir tidak diperhatikan.</figcaption></figure>
         </div>
+      </div>
+    </section>
+
+    <section id="kesimpulan" aria-labelledby="h-conclusion">
+      <h2 id="h-conclusion">Kesimpulan</h2>
+      <div>
+        <ul>
+          <li><b>EfficientNetB0 menjadi model utama.</b> Accuracy test-nya paling tinggi, 95,4%, dan semua 25 percobaan webcam terakhir benar.</li>
+          <li><b>Augmentasi menaikkan accuracy validation di ketiga model,</b> 3,3 sampai 8,1 poin. CNN paling terbantu.</li>
+          <li><b>Model melihat tangan, bukan latar.</b> Grad-CAM menunjukkan M dan N tertukar karena jumlah jarinya, bukan karena model melihat tempat yang salah.</li>
+          <li><b>Wajah mengacaukan tebakan di webcam,</b> karena foto training tidak berisi wajah. Web menutup wajah sebelum gambar dibaca model.</li>
+          <li><b>Yang masih perlu diperbaiki:</b> M dan N yang tertukar, serta R yang keyakinannya rendah di webcam.</li>
+        </ul>
+        <h3>Uji webcam sebelum dan sesudah wajah ditutup</h3>
+        <table class="results">
+          <thead><tr><td></td><th scope="col">CNN custom</th><th scope="col">Mobile<wbr>NetV2</th><th scope="col">Efficient<wbr>NetB0</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Wajah terlihat</th><td>48%</td><td>64%</td><td>54%</td></tr>
+            <tr class="main"><th scope="row">Wajah ditutup</th><td>87%</td><td>89%</td><td>90%</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Tebakan yang benar dari 84 foto webcam yang sama.</p>
       </div>
     </section>
 

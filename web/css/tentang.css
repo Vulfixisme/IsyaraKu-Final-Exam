@@ -10,6 +10,7 @@
 .about-page h3 { margin: 0 0 8px; font-size: 20px; }
 .about-page :is(p, ol, ul) + h3 { margin-top: 24px; }
 .about-page :is(ol, ul) { margin: 0; padding-left: 1.3em; }
+.about-page p + ul { margin-top: 8px; }
 .about-page li { max-width: 42em; margin-bottom: 8px; }
 .about-page li::marker { font-weight: 700; }
 .about-page .footer { padding-top: 48px; }
@@ -59,6 +60,8 @@
 .results :is(th, td) { padding: 7px 0 7px 10px; font-weight: 400; text-align: right; vertical-align: baseline; }
 .results :is(tr > :first-child) { width: 34%; padding-left: 0; text-align: left; }
 .results thead th, .results .main > * { font-weight: 700; }
+.criteria :is(th, td) { text-align: left; }
+.criteria { font-size: 16px; }
 .results .main td { font-size: clamp(20px, 5.6vw, 40px); line-height: 1.1; }
 
 .models { display: grid; gap: 24px; margin: 24px 0; }
@@ -80,6 +83,8 @@
   .charts { grid-template-columns: repeat(3, 1fr); }
   .heatmaps { grid-template-columns: repeat(4, 1fr); }
   .models { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .criteria { font-size: inherit; }
+  .criteria tr > :first-child { width: 20%; }
   .mixups { grid-template-columns: repeat(5, 1fr); }
 }
 @media (min-width: 1000px) {

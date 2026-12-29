@@ -26,7 +26,7 @@ Pelanggan Tuli yang memesan di kafe sering harus menulis atau menunjuk menu, kar
 - **Beranda:** daftar menu Kafe Rumah Ibu. Klik satu menu untuk melihat ejaan tangannya.
 - **Pesan:** pelanggan memesan dengan isyarat. Hasilnya tampil di kamera seperti subtitle film dan diucapkan untuk kasir.
 - **Belajar:** tirukan contoh huruf, lalu lihat apakah isyaratnya sudah tepat.
-- **Tentang:** kalimat yang bisa dieja, tahapan pembuatan, implementasi dan analisis model, grafik pelatihan, hasil, Grad-CAM, catatan, dan lisensi.
+- **Tentang:** masalah dan dataset, syarat modul, cara pemakaian, kalimat yang bisa dieja, tahapan pembuatan, analisis model, grafik pelatihan, hasil, Grad-CAM, dan kesimpulan.
 
 ### Dataset
 
