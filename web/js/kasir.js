@@ -31,6 +31,7 @@ let signed = false;        // ejaan sekarang memuat huruf dari kamera
 let spokenSpelling = "";   // ejaan terakhir yang sudah diucapkan
 let spokenSentence = "";   // sama, tetapi hanya untuk kalimat, lihat addLetter
 let spellingSince = 0;     // saat ejaan terakhir berubah
+let corrected = false;     // Hapus baru ditekan, dan belum ada huruf baru
 let lastSpoken = "";       // kalimat terakhir yang diucapkan, dipakai Ulangi suara
 let subtitleTimer = 0;
 let handDownSince = null;
@@ -65,7 +66,11 @@ function guideText() {
   if (mode === "angka") return "Angkat jari sesuai nomor combo, tahan 1 detik.";
   if (spelling && !isSentenceDone()) {
     const [best] = suggest(menu.entries, spelling);
-    if (!best) return "Menu tidak ditemukan, tekan Hapus untuk memperbaiki huruf.";
+    if (!best) {
+      if (spelling.endsWith(" ")) return "Isyaratkan kata berikutnya.";
+      return handDownFor() > HAND_RESET_MS ? "Segera diucapkan. Angkat tangan kalau mau lanjut mengeja."
+        : "Tidak ada di menu. Turunkan tangan untuk mengucapkannya.";
+    }
     const last = spelling.at(-1);
     const next = splitGuess(best.text)[2].match(/[a-z]/i)?.[0].toUpperCase(); // huruf berikutnya, spasi dan koma dilewati
     if (next === last) return `Huruf ${last} dua kali: turunkan tangan dulu, lalu isyaratkan lagi.`;
@@ -215,10 +220,12 @@ function setSpelling(text) {
 /**
  * Tambah satu huruf dari kamera. Setelah kalimat diucapkan, huruf yang tidak cocok lagi memulai kata baru.
  * Contoh: SAYA (sudah diucapkan) lalu M menjadi SAYAM, tetapi SAYA lalu L menjadi L.
+ * Setelah tombol Spasi, huruf selalu melanjutkan kalimat yang sama.
  */
 function addLetter(letter) {
   const text = spelling + letter;
-  const isNewWord = spokenSentence !== "" && !suggest(menu.entries, text).length;
+  const isNewWord = spokenSentence !== "" && !spelling.endsWith(" ") && !suggest(menu.entries, text).length;
+  corrected = false;
   setSpelling(isNewWord ? text.slice(spokenSentence.length) : text);
 }
 
@@ -238,10 +245,13 @@ function handDownFor() {
  * - Kata lengkap yang masih bisa berlanjut (YA menjadi YAKULT), dan nama menu: 1,5 detik.
  * - Kalimat yang baru tebakan (SAYA menjadi "Saya mau pesan"): 3 detik. Tidak diulang kalau hurufnya ditambah
  *   dan tebakannya masih kalimat yang sama.
+ * - Kata di luar daftar, misalnya nama orang: 1,5 detik, atau 3 detik setelah Hapus supaya sempat mengulang huruf.
+ *   Setelah Spasi menunggu kata berikutnya.
  */
 function speakDelay() {
   const [best, other] = suggest(menu.entries, spelling);
-  if (!best || spelling === spokenSpelling) return Infinity;
+  if (!spelling || spelling === spokenSpelling) return Infinity;
+  if (!best) return spelling.endsWith(" ") ? Infinity : corrected ? GUESS_DOWN_MS : HAND_DOWN_MS;
   if (findExact(menu.entries, spelling)) return best.isSentence && !other ? 0 : HAND_DOWN_MS;
   const isRepeat = spokenSentence !== "" && best.text === lastSpoken;
   return best.isSentence && spelling.length >= GUESS_LETTERS && !isRepeat ? GUESS_DOWN_MS : Infinity;
@@ -249,7 +259,9 @@ function speakDelay() {
 
 /** Ucapkan ejaan tanpa tombol. Huruf dan saran tetap di layar, jadi pelanggan masih bisa melanjutkan atau memilih yang lain. */
 function speakSpelling() {
-  const [best] = suggest(menu.entries, spelling);
+  // Kata di luar daftar diucapkan apa adanya. Huruf kecil, supaya tidak dibaca huruf demi huruf.
+  const unknown = { text: splitOpening(spelling).toLowerCase(), isSentence: true };
+  const best = suggest(menu.entries, spelling)[0] ?? unknown;
   spokenSpelling = spelling;
   if (best.isSentence) spokenSentence = spelling;
   say(best.isSentence ? best.text : best.text.toLowerCase());
@@ -524,6 +536,7 @@ setupModelSelect($("model"), (name) => {
 
 $("btn-space").addEventListener("click", () => { if (spelling && !spelling.endsWith(" ")) setSpelling(`${spelling} `); });
 $("btn-delete").addEventListener("click", () => {
+  corrected = true;
   setSpelling(spelling.slice(0, -1));
   if (!spelling) $("camera-hint").focus(); // tombol Hapus baru saja hilang, fokus keyboard pindah ke petunjuk
 });

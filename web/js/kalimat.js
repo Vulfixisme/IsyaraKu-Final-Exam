@@ -54,8 +54,8 @@ const SUBJECTS = ["Saya", "Aku", "Kami"];
 const WISHES = ["Mau", "Pengen", "Ingin"];
 const ACTIONS = ["Pesan", "Pesen", "Beli", "Tambah", "Nambah", "Minta"];
 
-/** Setiap kata pembuka sendiri-sendiri, untuk memisahkan ejaan yang menunya tidak ditemukan. */
-export const OPENING_WORDS = [...GREETINGS, ...SUBJECTS, ...WISHES, "Boleh", ...ACTIONS];
+/** Kata pembuka menurut urutannya di kalimat: HALO MAS SAYA MAU PESAN. Dipakai untuk memisahkan ejaan yang tidak ada di daftar. */
+export const OPENING_WORDS = [GREETINGS, GREETINGS, SUBJECTS, [...WISHES, "Boleh"], ACTIONS];
 
 /** "Mau pesan" ditulis sebelum "Mau", karena yang pertama cocok yang dipakai. */
 const REQUESTS = [

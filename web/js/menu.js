@@ -52,16 +52,20 @@ function candidates(entries, typed) {
   return list;
 }
 
-/** Pisahkan kata pembuka walaupun menunya tidak ditemukan: "MASSAYAMAULEBI" menjadi "MAS SAYA MAU LEBI". */
+/**
+ * Pisahkan kata pembuka walaupun menunya tidak ditemukan: "MASSAYAMAULEBI" menjadi "MAS SAYA MAU LEBI".
+ * Kalau kata pembukanya cuma satu, ejaan dibiarkan, supaya "MASIH" tidak menjadi "MAS IH".
+ */
 export function splitOpening(spelling) {
   const words = [];
   let rest = spelling;
-  let word;
-  while ((word = OPENING_WORDS.find((text) => rest.startsWith(text.toUpperCase())))) {
+  for (const group of OPENING_WORDS) {
+    const word = group.find((text) => rest.startsWith(text.toUpperCase()));
+    if (!word) continue;
     words.push(word.toUpperCase());
     rest = rest.slice(word.length).trimStart();
   }
-  return [...words, rest].filter(Boolean).join(" ");
+  return words.length > 1 ? [...words, rest].filter(Boolean).join(" ") : spelling;
 }
 
 /**

@@ -118,10 +118,11 @@ Contoh: pelanggan baru selesai mengeja LEVI. Menu Levi muncul di kanan, tinggal 
 4. **Pesan combo.** Eja `COMBO` atau `PAKET`, turunkan tangan, lalu angkat 1 sampai 4 jari sesuai nomor combonya.
 5. **Pakai sapaan dan kata pembuka.** Menu dan combo boleh diawali `MAS`, `MBAK`, `KAK`, atau `HALO`, lalu `SAYA`, `AKU`, atau `KAMI`, lalu kata seperti `MAU`, `PENGEN`, `PESAN`, `BELI`, `NAMBAH`, atau `BOLEH MINTA`. `MASSAYAMAULEVI` menjadi "Mas, saya mau Levi". Kata-kata ini dicocokkan dari daftar di `web/js/kalimat.js`, bukan dipelajari model.
 6. **Pakai kalimat siap ucap.** Eja awal kalimatnya, misalnya `SAYA`, sampai muncul "Saya mau pesan". Turunkan tangan 3 detik, lalu web mengucapkannya sendiri. Untuk kalimat lain, lanjut mengeja atau pilih dari daftar. Spasinya mengikuti kalimat itu, dan kalimat tidak masuk ke pesanan. Daftar kalimatnya ada di `web/js/kalimat.js`.
-7. **Cek jumlah.** Setiap menu masuk dengan jumlah 1. Kasir menanyakan jumlahnya ke pelanggan, lalu mengubahnya dengan tombol **+** dan **−**.
-8. **Kirim pesanan.** Tekan **Kirim pesanan**. Web mengucapkan isi pesanan dan menuliskannya di kamera.
-9. **Baca balasan kasir.** Kasir membalas dengan suara, ketikan, atau jawaban cepat, juga dari layar kedua. Balasannya tampil di kamera dengan awalan "Kasir:".
-10. **Beri potongan.** Pesanan yang memakai isyarat mendapat potongan 5% setelah kasir menyetujuinya.
+7. **Ucapkan kata lain.** Kata yang tidak ada di daftar juga diucapkan, misalnya nama orang. Eja `BUDI`, lalu turunkan tangan 1,5 detik. Tekan **Spasi** untuk menyambung kata berikutnya. Kata ini tidak masuk ke pesanan.
+8. **Cek jumlah.** Setiap menu masuk dengan jumlah 1. Kasir menanyakan jumlahnya ke pelanggan, lalu mengubahnya dengan tombol **+** dan **−**.
+9. **Kirim pesanan.** Tekan **Kirim pesanan**. Web mengucapkan isi pesanan dan menuliskannya di kamera.
+10. **Baca balasan kasir.** Kasir membalas dengan suara, ketikan, atau jawaban cepat, juga dari layar kedua. Balasannya tampil di kamera dengan awalan "Kasir:".
+11. **Beri potongan.** Pesanan yang memakai isyarat mendapat potongan 5% setelah kasir menyetujuinya.
 
 **Berlatih di Belajar**
 
@@ -419,9 +420,10 @@ Pakai Google Chrome, izinkan kamera, dan pastikan tangan terlihat utuh di gambar
 ### Keterbatasan web
 - **Jumlah porsi belum bisa diisyaratkan.** Setiap menu masuk dengan jumlah 1, lalu kasir mengubahnya dengan tombol **+** dan **−**.
 - **Web baru mengenal huruf, belum isyarat kata.** Percakapan BISINDO memakai isyarat kata, jadi mengeja lebih lambat.
-- **Satu huruf yang salah membuat menu tidak ditemukan.** Pelanggan perlu menekan **Hapus**, lalu mengulang huruf itu.
+- **Satu huruf yang salah membuat menu tidak ditemukan.** Pelanggan perlu menekan **Hapus**, lalu mengulang huruf itu. Kalau tangan diturunkan, web mengucapkan ejaan yang salah itu.
 - **Huruf yang sama berurutan perlu jeda.** Contohnya S di MAS SAYA dan T di LATTE. Turunkan tangan sekitar 1 detik, lalu tunjukkan huruf itu lagi. Tanpa jeda, web hanya mencatat satu huruf. Kalau tangan turun lebih lama, web mengucapkan "Mas" dulu, tetapi ejaannya tetap bisa dilanjutkan.
-- **Belum semua sapaan dan kata pembuka dikenali.** PAK dan BU sama dengan awal PAKET dan BUNGKUS, jadi mudah tertukar. PERMISI dan ORDER memuat huruf R, yang paling sulit dibaca. Kata di luar daftar membuat menu tidak ditemukan.
+- **Belum semua sapaan dan kata pembuka dikenali.** PAK dan BU sama dengan awal PAKET dan BUNGKUS, jadi mudah tertukar. PERMISI dan ORDER memuat huruf R, yang paling sulit dibaca. Sapaan di luar daftar membuat menu tidak ditemukan.
+- **Kata yang sama dengan awal menu atau kalimat bisa tertukar.** `MASAK` ditebak sebagai "Mas, aku mau pesan", dan `APA` belum diucapkan.
 - **Layar masih perlu disentuh** untuk menambah menu, memilih jenisnya, dan mengirim pesanan.
 - **Angka hanya terbaca setelah `COMBO` atau `PAKET`, dari 1 sampai 4.** Huruf I juga mengangkat satu jari dan V dua jari. Karena itu web baru menghitung jari setelah salah satu kata itu dieja.
 - **Layar kasir harus dibuka di browser yang sama.** Belum bisa di HP atau komputer lain.
