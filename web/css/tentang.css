@@ -8,13 +8,25 @@
 .about-page section { padding: 48px var(--side) 0; }
 .about-page h2 { margin-bottom: 16px; font-size: 32px; line-height: 1.1; }
 .about-page h3 { margin: 0 0 8px; font-size: 20px; }
-.about-page p + h3, .about-page ol + h3 { margin-top: 24px; }
+.about-page :is(p, ol, ul) + h3 { margin-top: 24px; }
 .about-page :is(ol, ul) { margin: 0; padding-left: 1.3em; }
 .about-page li { max-width: 42em; margin-bottom: 8px; }
 .about-page li::marker { font-weight: 700; }
 .about-page .footer { padding-top: 48px; }
 .halves { display: grid; gap: 32px 48px; }
-.stages b { display: block; }
+/* Diagram alur: kotak abu-abu, cokelat untuk langkah yang memakai MediaPipe, hitam untuk model. */
+.about-page .flow { max-width: 720px; padding: 0; list-style: none; text-align: center; }
+.flow li { max-width: none; margin: 0; }
+.flow li + li::before { content: "↓"; display: block; font-size: 24px; line-height: 36px; } /* panah ke langkah berikutnya */
+.flow div { padding: 12px 16px; background: #f1f1f1; }
+.flow b { display: block; }
+.flow .key { background: var(--accent); color: #fff; }
+.flow .model { background: var(--black); color: #fff; }
+.flow .split { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 8px; }
+.flow .split::before { grid-column: 1 / -1; }
+.flow .split div { position: relative; padding: 12px 6px; }
+.flow .each::before { visibility: hidden; }
+.flow .each div::before { content: "↓"; position: absolute; inset: -36px 0 auto; font-size: 24px; line-height: 36px; }
 .phrases { display: grid; grid-template-columns: 160px 1fr; gap: 6px 16px; margin: 0 0 28px; } /* ejaan di kiri, kalimat di kanan */
 .phrases dt { font-weight: 700; }
 .phrases dd { margin: 0; font: inherit; text-align: left; white-space: normal; } /* dd di style.css untuk harga */
@@ -49,6 +61,15 @@
 .results thead th, .results .main > * { font-weight: 700; }
 .results .main td { font-size: clamp(20px, 5.6vw, 40px); line-height: 1.1; }
 
+.models { display: grid; gap: 24px; margin: 24px 0; }
+.models p { margin-bottom: 12px; }
+.models p b { display: block; }
+
+.mixups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 12px; margin-bottom: 12px; } /* foto huruf yang tertukar */
+.mixups figure { margin: 0; }
+.mixups img { display: block; width: 100%; height: auto; margin-bottom: 8px; }
+.mixups b { display: block; font-size: 24px; }
+
 .heatmaps { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; margin-top: 16px; }
 .heatmaps figure { margin: 0; }
 .heatmaps img { display: block; width: 100%; height: auto; margin-bottom: 8px; }
@@ -56,10 +77,10 @@
 
 @media (min-width: 700px) {
   .halves { grid-template-columns: 1fr 1fr; }
-  .stages { columns: 2; column-gap: 48px; }
-  .stages li { break-inside: avoid; }
   .charts { grid-template-columns: repeat(3, 1fr); }
   .heatmaps { grid-template-columns: repeat(4, 1fr); }
+  .models { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .mixups { grid-template-columns: repeat(5, 1fr); }
 }
 @media (min-width: 1000px) {
   .about-intro { padding-bottom: 40px; border-bottom-right-radius: 120px; }

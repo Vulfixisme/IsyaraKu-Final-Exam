@@ -26,7 +26,7 @@ Pelanggan Tuli yang memesan di kafe sering harus menulis atau menunjuk menu, kar
 - **Beranda:** daftar menu Kafe Rumah Ibu. Klik satu menu untuk melihat ejaan tangannya.
 - **Pesan:** pelanggan memesan dengan isyarat. Hasilnya tampil di kamera seperti subtitle film dan diucapkan untuk kasir.
 - **Belajar:** tirukan contoh huruf, lalu lihat apakah isyaratnya sudah tepat.
-- **Tentang:** tahapan pembuatan, grafik pelatihan, hasil, Grad-CAM, catatan, dan lisensi.
+- **Tentang:** kalimat yang bisa dieja, tahapan pembuatan, implementasi dan analisis model, grafik pelatihan, hasil, Grad-CAM, catatan, dan lisensi.
 
 ### Dataset
 
@@ -47,19 +47,9 @@ Dataset berisi 4.767 foto dalam **26 kelas**, satu kelas untuk setiap huruf A sa
 
 ### Tahapan pembuatan
 
-| Tahap | Yang dikerjakan | Hasil |
-|---|---|---|
-| 1. Dataset | Memeriksa jumlah foto per huruf dan HP pemotretnya | 4.767 foto, 180 sampai 184 per huruf |
-| 2. Preprocessing | Crop tangan, resize, lalu pembagian per HP | 4.582 foto terpakai |
-| 3. Augmentasi | Menambah variasi foto train dengan rasio 1:4 | Train menjadi 16.460 foto |
-| 4. CNN custom | Merancang dan melatih model dari nol | Akurasi validation 88,3% |
-| 5. Transfer learning | Melatih MobileNetV2 dan EfficientNetB0 | Akurasi validation 95,3% dan 95,8% |
-| 6. Evaluasi | Menguji model akhir pada foto test | EfficientNetB0 terbaik, 95,4% |
-| 7. Grad-CAM | Memeriksa bagian gambar yang dilihat model | Pada tebakan yang benar, model melihat tangan |
-| 8. Export | Mengubah model Keras menjadi TensorFlow.js | 7,4 sampai 15,6 MB per model |
-| 9. Web | Membuat Beranda, Pesan, Belajar, dan Tentang dengan HTML, CSS, dan JavaScript | Berjalan di browser tanpa backend |
-| 10. Uji webcam | Mencoba web dengan kamera laptop | Wajah mengacaukan tebakan, jadi web menutupnya |
-| 11. Deploy | Memasang web di Skalo.id lewat GitHub, dengan `Dockerfile` | [Sudah online](https://isyaraku.cgk.apps.skalo.cloud) |
+<img src="docs/screenshots/alur.png" alt="Diagram alur dari atas ke bawah: dataset 4.767 foto, MediaPipe memotong tangan, data dibagi per HP menjadi train, validation, dan test, augmentasi 1:4 hanya untuk train, tiga model dilatih, evaluasi, Grad-CAM, export ke TensorFlow.js, web dengan kamera, lalu deploy" width="640">
+
+Kotak cokelat adalah langkah yang memakai MediaPipe: sekali saat menyiapkan foto, dan sekali lagi di web untuk mencari tangan di kamera. Kotak hitam adalah ketiga model.
 
 Tahap 2 sampai 7 dikerjakan dua kali. Setelah versi pertama selesai, deteksi tangan diperbaiki sehingga foto dengan dua tangan terbaca naik dari 2.157 menjadi 2.757, lalu ketiga model dilatih ulang.
 
@@ -295,6 +285,13 @@ Angkanya adalah jumlah foto yang ditebak benar, lalu persentasenya dari semua fo
 - **Terendah di tiap model:** Y di CNN (67%), N di MobileNetV2 (77%), dan P di EfficientNetB0 (88%).
 - **Bedanya dengan F1:** akurasi per huruf hanya melihat foto huruf itu sendiri. F1 juga turun kalau huruf lain terbaca sebagai huruf itu. Contohnya C, yang selalu benar, tetapi S kadang ikut terbaca C.
 
+**R dan huruf yang mirip dengannya** (jumlah dari ketiga model)
+
+| R | L | O |
+|---|---|---|
+| <img src="web/assets/huruf/R.jpg" alt="Isyarat huruf R: telunjuk melengkung di atas jempol" width="180"> | <img src="web/assets/huruf/L.jpg" alt="Isyarat huruf L: telunjuk tegak, jempol ke samping" width="180"> | <img src="web/assets/huruf/O.jpg" alt="Isyarat huruf O: telunjuk dan jempol membentuk lingkaran" width="180"> |
+| Paling sulit dibaca di webcam | 5 foto R terbaca L | 4 foto R terbaca O |
+
 ### Huruf yang sering tertukar
 
 | Huruf asli | Terbaca | CNN | MobileNetV2 | EfficientNetB0 | Dugaan penyebab |
@@ -304,6 +301,11 @@ Angkanya adalah jumlah foto yang ditebak benar, lalu persentasenya dari semua fo
 | R | L | 4 | 0 | 1 | Hampir hanya terjadi di CNN |
 | S | C | 2 | 1 | 2 | Tangan kedua tidak terdeteksi, sisanya mirip C |
 | P | D | 2 | 1 | 2 | Sama-sama satu jari tegak yang bertemu tangan melengkung |
+
+| N | M |
+|---|---|
+| <img src="web/assets/huruf/N.jpg" alt="Isyarat huruf N: dua jari menempel di telapak tangan" width="180"> | <img src="web/assets/huruf/M.jpg" alt="Isyarat huruf M: tiga jari menempel di telapak tangan" width="180"> |
+| Dua jari di telapak. 12 foto N terbaca M | Tiga jari di telapak. 8 foto M terbaca N |
 
 - **Huruf termudah:** X dan W, dengan rata-rata F1 ketiga model 0,99.
 - **Huruf tersulit:** N (0,84), Y (0,85), dan M (0,87).

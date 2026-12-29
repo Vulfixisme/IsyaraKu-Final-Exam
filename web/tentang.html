@@ -24,6 +24,7 @@
         <a href="#pemakaian">Cara pemakaian</a>
         <a href="#kalimat">Kalimat</a>
         <a href="#tahapan">Tahapan pembuatan</a>
+        <a href="#model">Implementasi dan analisis model</a>
         <a href="#grafik">Grafik pelatihan</a>
         <a href="#hasil">Hasil</a>
         <a href="#gradcam">Grad-CAM</a>
@@ -134,19 +135,60 @@
 
     <section id="tahapan" aria-labelledby="h-steps">
       <h2 id="h-steps">Tahapan pembuatan</h2>
-      <ol class="stages">
-        <li><b>Dataset</b> 4.767 foto huruf A sampai Z dari Mendeley Data, 180 sampai 184 foto per huruf.</li>
-        <li><b>Crop tangan</b> MediaPipe mencari sampai dua tangan, lalu foto dipotong dan diperkecil ke 224 × 224. Tersisa 4.582 foto yang tangannya terbaca.</li>
-        <li><b>Pembagian data</b> Dibagi per HP pemotret: 29 HP untuk train, 7 untuk validation, 7 untuk test. Model diuji dengan tangan yang belum pernah dilihatnya.</li>
-        <li><b>Augmentasi</b> Foto train diberi zoom, geser, rotasi, dan perubahan cahaya dengan rasio 1:4, menjadi 16.460 foto. Foto validation dan test tidak diaugmentasi.</li>
-        <li><b>CNN custom</b> Dirancang sendiri dengan 5 blok konvolusi dan dilatih dari nol.</li>
-        <li><b>Transfer learning</b> MobileNetV2 dan EfficientNetB0 memakai bobot ImageNet, lalu dilatih dua tahap.</li>
-        <li><b>Evaluasi</b> Ketiga model diuji pada 650 foto test yang sama.</li>
-        <li><b>Grad-CAM</b> Memeriksa bagian gambar yang dipakai model untuk menebak.</li>
-        <li><b>Export</b> Model diubah ke TensorFlow.js supaya berjalan di browser, 7,4 sampai 15,6 MB per model.</li>
-        <li><b>Web</b> Dibuat dengan HTML, CSS, dan JavaScript tanpa backend.</li>
-        <li><b>Uji webcam</b> Wajah pengguna ternyata mengacaukan tebakan, jadi web menutupnya sebelum gambar dibaca model.</li>
+      <!-- Diagram alur dari atas ke bawah. Satu <li> = satu baris, .split = beberapa kotak sejajar, .each = tiap kotak punya panah sendiri. Panahnya dari tentang.css. -->
+      <ol class="flow">
+        <li><div><b>Dataset</b> 4.767 foto, huruf A sampai Z, dari Mendeley Data</div></li>
+        <li><div class="key"><b>MediaPipe mencari tangan</b> Foto dipotong di sekitar tangan, 224&nbsp;×&nbsp;224. Tersisa 4.582 foto</div></li>
+        <li><div><b>Bagi data per HP pemotret</b> Model diuji dengan tangan yang belum pernah dilihatnya</div></li>
+        <li class="split">
+          <div><b>Train</b> 29&nbsp;HP, 3.292&nbsp;foto</div>
+          <div><b>Validation</b> 7&nbsp;HP, 640&nbsp;foto</div>
+          <div><b>Test</b> 7&nbsp;HP, 650&nbsp;foto</div>
+        </li>
+        <li class="split each">
+          <div><b>Augmentasi 1:4</b> Zoom, geser, rotasi, cahaya. Menjadi 16.460&nbsp;foto</div>
+          <div><b>Tetap foto asli</b> Untuk memilih epoch terbaik</div>
+          <div><b>Tetap foto asli</b> Disimpan untuk evaluasi</div>
+        </li>
+        <li class="split">
+          <div class="model"><b>CNN custom</b> Dilatih dari nol</div>
+          <div class="model"><b>Mobile<wbr>NetV2</b> Transfer learning</div>
+          <div class="model"><b>Efficient<wbr>NetB0</b> Transfer learning</div>
+        </li>
+        <li><div><b>Evaluasi dengan foto test</b> CNN 89,4%, MobileNetV2 94,6%, EfficientNetB0 95,4%</div></li>
+        <li><div><b>Grad-CAM</b> Memeriksa bagian gambar yang dipakai model untuk menebak</div></li>
+        <li><div><b>Export ke TensorFlow.js</b> 7,4 sampai 15,6 MB per model</div></li>
+        <li><div class="key"><b>Web dengan kamera</b> MediaPipe mencari tangan lagi, wajah ditutup, lalu model membaca hurufnya</div></li>
+        <li><div><b>Deploy di Skalo.id</b> Lewat GitHub, tanpa backend</div></li>
       </ol>
+    </section>
+
+    <section id="model" aria-labelledby="h-model">
+      <h2 id="h-model">Implementasi dan analisis model</h2>
+      <div>
+        <p>Ketiga model menerima gambar 224&nbsp;×&nbsp;224 dan memilih satu dari 26 huruf. Semuanya dilatih dengan Adam, batch 32, label smoothing 0,1, dan early stopping.</p>
+        <div class="models">
+          <div>
+            <h3>CNN custom</h3>
+            <p><b>Implementasi</b> Dirancang sendiri dan dilatih dari nol. Isinya 5 blok konvolusi (32 sampai 256 filter), lalu GAP, Dense 256, Dropout 0,5, dan softmax 26 huruf. Parameternya 1,9 juta.</p>
+            <p><b>Analisis</b> Salah 69 dari 650 foto test. Kesalahannya menyebar ke 22 huruf, dan Y paling sulit. Overfitting-nya paling besar. Modelnya paling kecil dan paling cepat, jadi cocok sebagai pembanding.</p>
+          </div>
+          <div>
+            <h3>MobileNetV2</h3>
+            <p><b>Implementasi</b> Memakai bobot ImageNet. Bagian klasifikasi dilatih dulu dengan learning rate 0,001, lalu seluruh jaringan dengan 0,0001. Parameternya 2,3 juta.</p>
+            <p><b>Analisis</b> Salah 35 foto. Sebelas huruf tidak pernah salah, paling banyak di antara ketiga model. Titik lemahnya N: 6 dari 26 foto terbaca M. Cocok untuk perangkat atau internet yang lambat.</p>
+          </div>
+          <div>
+            <h3>EfficientNetB0</h3>
+            <p><b>Implementasi</b> Dilatih dua tahap dengan cara yang sama seperti MobileNetV2. Parameternya 4,1 juta, paling banyak di antara ketiga model.</p>
+            <p><b>Analisis</b> Salah 30 foto, paling sedikit. Kesalahannya merata: tidak ada pasangan huruf yang tertukar lebih dari dua kali. Paling lambat, tetapi paling akurat, jadi web memakainya sejak awal.</p>
+          </div>
+        </div>
+        <ul>
+          <li><b>Transfer learning mengalahkan CNN dari nol,</b> karena MobileNetV2 dan EfficientNetB0 sudah membawa fitur dari ImageNet.</li>
+          <li><b>Deteksi tangan ikut menentukan hasil.</b> Di huruf dua tangan, kesalahan naik lebih dari dua kali lipat kalau tangan kedua tidak terdeteksi.</li>
+        </ul>
+      </div>
     </section>
 
     <section id="grafik" aria-labelledby="h-charts">
@@ -188,6 +230,15 @@
           <li><b>EfficientNetB0 paling akurat,</b> jadi web memakainya sebagai pilihan awal. MobileNetV2 hanya terpaut 5 foto dan ukurannya sekitar setengahnya.</li>
           <li><b>M dan N paling sering tertukar,</b> karena bedanya hanya dua atau tiga jari yang menempel di telapak.</li>
         </ul>
+        <h3>Huruf yang sering tertukar</h3>
+        <div class="mixups">
+          <figure><img src="assets/huruf/R.jpg" alt="Isyarat huruf R: satu tangan, telunjuk melengkung di atas jempol." width="400" height="400" loading="lazy"><figcaption><b>R</b> Paling sulit dibaca di webcam</figcaption></figure>
+          <figure><img src="assets/huruf/L.jpg" alt="Isyarat huruf L: telunjuk tegak, jempol ke samping." width="400" height="400" loading="lazy"><figcaption><b>L</b> 5 foto R terbaca L</figcaption></figure>
+          <figure><img src="assets/huruf/O.jpg" alt="Isyarat huruf O: telunjuk dan jempol membentuk lingkaran, tiga jari lain tegak." width="400" height="400" loading="lazy"><figcaption><b>O</b> 4 foto R terbaca O</figcaption></figure>
+          <figure><img src="assets/huruf/N.jpg" alt="Isyarat huruf N: dua jari menempel di telapak tangan yang terbuka." width="400" height="400" loading="lazy"><figcaption><b>N</b> 12 foto N terbaca M</figcaption></figure>
+          <figure><img src="assets/huruf/M.jpg" alt="Isyarat huruf M: tiga jari menempel di telapak tangan yang terbuka." width="400" height="400" loading="lazy"><figcaption><b>M</b> 8 foto M terbaca N</figcaption></figure>
+        </div>
+        <p class="note">Jumlah dari ketiga model pada 650 foto test.</p>
       </div>
     </section>
 
