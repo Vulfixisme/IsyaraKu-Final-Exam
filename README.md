@@ -47,9 +47,30 @@ Dataset berisi 4.767 foto dalam **26 kelas**, satu kelas untuk setiap huruf A sa
 
 ### Tahapan pembuatan
 
-<img src="docs/screenshots/alur.png" alt="Diagram alur dari atas ke bawah: dataset 4.767 foto, MediaPipe memotong tangan, data dibagi per HP menjadi train, validation, dan test, augmentasi 1:4 hanya untuk train, tiga model dilatih, evaluasi, Grad-CAM, export ke TensorFlow.js, web dengan kamera, lalu deploy" width="640">
+**1. Menyiapkan data**
 
-Kotak cokelat adalah langkah yang memakai MediaPipe: sekali saat menyiapkan foto, dan sekali lagi di web untuk mencari tangan di kamera. Kotak hitam adalah ketiga model.
+```mermaid
+flowchart LR
+    A["<b>Dataset</b><br>4.767 foto"] --> B["<b>MediaPipe</b><br>memotong tangan<br>4.582 foto"]
+    B --> C["<b>Bagi data</b><br>per HP pemotret"]
+    C --> D["<b>Train</b><br>3.292 foto"] --> G["<b>Augmentasi 1:4</b><br>16.460 foto"]
+    C --> E["<b>Validation</b><br>640 foto"] --> H["<b>Tetap foto asli</b><br>memilih epoch terbaik"]
+    C --> F["<b>Test</b><br>650 foto"] --> I["<b>Tetap foto asli</b><br>untuk evaluasi"]
+    style B fill:#7A6253,stroke:#7A6253,color:#fff
+```
+
+**2. Melatih model sampai online**
+
+```mermaid
+flowchart LR
+    A["<b>Data train</b><br>16.460 foto"] --> B["<b>CNN custom</b><br>dari nol"] & C["<b>MobileNetV2</b><br>transfer learning"] & D["<b>EfficientNetB0</b><br>transfer learning"]
+    B & C & D --> E["<b>Evaluasi</b><br>650 foto test"]
+    E --> F["<b>Grad-CAM</b>"] --> G["<b>TensorFlow.js</b>"]
+    G --> H["<b>Web</b><br>MediaPipe mencari<br>tangan di kamera"] --> I["<b>Deploy</b><br>Skalo.id"]
+    style H fill:#7A6253,stroke:#7A6253,color:#fff
+```
+
+Kotak cokelat adalah langkah yang memakai MediaPipe: sekali saat menyiapkan foto, dan sekali lagi di web untuk mencari tangan di kamera.
 
 Tahap 2 sampai 7 dikerjakan dua kali. Setelah versi pertama selesai, deteksi tangan diperbaiki sehingga foto dengan dua tangan terbaca naik dari 2.157 menjadi 2.757, lalu ketiga model dilatih ulang.
 
