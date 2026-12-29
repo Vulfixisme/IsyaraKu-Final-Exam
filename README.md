@@ -24,7 +24,7 @@ Pelanggan Tuli yang memesan di kafe sering harus menulis atau menunjuk menu, kar
 
 ### Isi web
 - **Beranda:** daftar menu Kafe Rumah Ibu. Klik satu menu untuk melihat ejaan tangannya.
-- **Kasir:** pelanggan memesan dengan isyarat. Hasilnya tampil di kamera seperti subtitle film dan diucapkan untuk kasir.
+- **Pesan:** pelanggan memesan dengan isyarat. Hasilnya tampil di kamera seperti subtitle film dan diucapkan untuk kasir.
 - **Belajar:** tirukan contoh huruf, lalu lihat apakah isyaratnya sudah tepat.
 - **Tentang:** tahapan pembuatan, grafik pelatihan, hasil, Grad-CAM, catatan, dan lisensi.
 
@@ -57,7 +57,7 @@ Dataset berisi 4.767 foto dalam **26 kelas**, satu kelas untuk setiap huruf A sa
 | 6. Evaluasi | Menguji model akhir pada foto test | EfficientNetB0 terbaik, 95,4% |
 | 7. Grad-CAM | Memeriksa bagian gambar yang dilihat model | Pada tebakan yang benar, model melihat tangan |
 | 8. Export | Mengubah model Keras menjadi TensorFlow.js | 7,4 sampai 15,6 MB per model |
-| 9. Web | Membuat Beranda, Kasir, Belajar, dan Tentang dengan HTML, CSS, dan JavaScript | Berjalan di browser tanpa backend |
+| 9. Web | Membuat Beranda, Pesan, Belajar, dan Tentang dengan HTML, CSS, dan JavaScript | Berjalan di browser tanpa backend |
 | 10. Uji webcam | Mencoba web dengan kamera laptop | Wajah mengacaukan tebakan, jadi web menutupnya |
 | 11. Deploy | Memasang web di Skalo.id lewat GitHub, dengan `Dockerfile` | [Sudah online](https://isyaraku.cgk.apps.skalo.cloud) |
 
@@ -78,7 +78,7 @@ Yang dibutuhkan: Python, Google Chrome, webcam, dan internet (untuk memuat Tenso
    | Yang diganti | Berkas |
    |---|---|
    | Menu, harga, combo, dan potongan | `web/data/menu.json` |
-   | Kalimat siap ucap dan jawaban kasir | `web/js/kalimat.js` |
+   | Kalimat siap ucap, sapaan, kata pembuka, dan jawaban kasir | `web/js/kalimat.js` |
    | Warna | `web/css/style.css`, bagian `:root` |
    | Model | `web/model/`, petunjuknya di [web/model/README.md](web/model/README.md) |
 
@@ -102,25 +102,26 @@ pdm install
 pdm run web
 ```
 
-Buka `http://localhost:8000` di Chrome, pilih **Kasir** atau **Belajar**, tekan **Mulai kamera**, lalu izinkan kamera. Tombol **Balas dengan suara** juga meminta izin mikrofon.
+Buka `http://localhost:8000` di Chrome, pilih **Pesan** atau **Belajar**, tekan **Mulai kamera**, lalu izinkan kamera. Tombol **Balas dengan suara** juga meminta izin mikrofon.
 
 ### Cara pemakaian
 
-**Memesan di Kasir**
+**Cara memesan**
 
-![Halaman Kasir setelah LEVI dieja. Hurufnya tampil di kamera, dan tombol Ya, tambah muncul di kanan](docs/screenshots/kasir.png)
+![Halaman Pesan setelah LEVI dieja. Hurufnya tampil di kamera, dan tombol Ya, tambah muncul di kanan](docs/screenshots/kasir.png)
 
 Contoh: pelanggan baru selesai mengeja LEVI. Menu Levi muncul di kanan, tinggal tekan **Ya, tambah**.
 
 1. **Nyalakan kamera.** Tekan **Mulai kamera**, lalu angkat tangan setinggi dada, di bawah dagu.
 2. **Eja menu.** Tahan tiap huruf 1 detik, tanpa spasi. `LEVI` menjadi Levi, `ESKRIM` menjadi Es Krim. Untuk huruf dobel, turunkan tangan sebentar sebelum huruf kedua.
 3. **Tambahkan ke pesanan.** Tekan **Ya, tambah** begitu nama menunya benar. Kalau menunya punya beberapa jenis, seperti Nasi Gila, pilih jenisnya di Pesanan.
-4. **Pesan combo.** Eja `COMBO` atau `PAKET`, turunkan tangan, lalu angkat 1 sampai 4 jari sesuai nomor combonya. Menu dan combo boleh diawali kata pembuka, misalnya `SAYAMAULEVI` atau `SAYAMAUCOMBO`.
-5. **Pakai kalimat siap ucap.** Eja awal kalimatnya, misalnya `SAYA`, sampai muncul "Saya mau pesan". Turunkan tangan 3 detik, lalu web mengucapkannya sendiri. Untuk kalimat lain, lanjut mengeja atau pilih dari daftar. Spasinya mengikuti kalimat itu, dan kalimat tidak masuk ke pesanan. Daftar kalimatnya ada di `web/js/kalimat.js`.
-6. **Cek jumlah.** Setiap menu masuk dengan jumlah 1. Kasir menanyakan jumlahnya ke pelanggan, lalu mengubahnya dengan tombol **+** dan **−**.
-7. **Kirim pesanan.** Tekan **Kirim pesanan**. Web mengucapkan isi pesanan dan menuliskannya di kamera.
-8. **Baca balasan kasir.** Kasir membalas dengan suara, ketikan, atau jawaban cepat, juga dari layar kedua. Balasannya tampil di kamera dengan awalan "Kasir:".
-9. **Beri potongan.** Pesanan yang memakai isyarat mendapat potongan 5% setelah kasir menyetujuinya.
+4. **Pesan combo.** Eja `COMBO` atau `PAKET`, turunkan tangan, lalu angkat 1 sampai 4 jari sesuai nomor combonya.
+5. **Pakai sapaan dan kata pembuka.** Menu dan combo boleh diawali `MAS`, `MBAK`, `KAK`, atau `HALO`, lalu `SAYA`, `AKU`, atau `KAMI`, lalu kata seperti `MAU`, `PENGEN`, `PESAN`, `BELI`, `NAMBAH`, atau `BOLEH MINTA`. `MASSAYAMAULEVI` menjadi "Mas, saya mau Levi". Kata-kata ini dicocokkan dari daftar di `web/js/kalimat.js`, bukan dipelajari model.
+6. **Pakai kalimat siap ucap.** Eja awal kalimatnya, misalnya `SAYA`, sampai muncul "Saya mau pesan". Turunkan tangan 3 detik, lalu web mengucapkannya sendiri. Untuk kalimat lain, lanjut mengeja atau pilih dari daftar. Spasinya mengikuti kalimat itu, dan kalimat tidak masuk ke pesanan. Daftar kalimatnya ada di `web/js/kalimat.js`.
+7. **Cek jumlah.** Setiap menu masuk dengan jumlah 1. Kasir menanyakan jumlahnya ke pelanggan, lalu mengubahnya dengan tombol **+** dan **−**.
+8. **Kirim pesanan.** Tekan **Kirim pesanan**. Web mengucapkan isi pesanan dan menuliskannya di kamera.
+9. **Baca balasan kasir.** Kasir membalas dengan suara, ketikan, atau jawaban cepat, juga dari layar kedua. Balasannya tampil di kamera dengan awalan "Kasir:".
+10. **Beri potongan.** Pesanan yang memakai isyarat mendapat potongan 5% setelah kasir menyetujuinya.
 
 **Berlatih di Belajar**
 
@@ -388,10 +389,14 @@ Uji ketiga memakai ketiga model sekaligus pada 25 percobaan. EfficientNetB0 bena
 
 **https://isyaraku.cgk.apps.skalo.cloud**
 
+**Coba webnya yuk!** Scan kode ini dengan kamera HP, dan halaman Pesan langsung terbuka.
+
+<img src="docs/screenshots/qr-web.png" alt="Kode QR ke halaman Pesan IsyaraKu" width="220">
+
 | Halaman | Link |
 |---|---|
 | Beranda | https://isyaraku.cgk.apps.skalo.cloud |
-| Kasir | https://isyaraku.cgk.apps.skalo.cloud/kasir.html |
+| Pesan | https://isyaraku.cgk.apps.skalo.cloud/kasir.html |
 | Belajar | https://isyaraku.cgk.apps.skalo.cloud/belajar.html |
 | Tentang | https://isyaraku.cgk.apps.skalo.cloud/tentang.html |
 
@@ -415,6 +420,7 @@ Pakai Google Chrome, izinkan kamera, dan pastikan tangan terlihat utuh di gambar
 - **Jumlah porsi belum bisa diisyaratkan.** Setiap menu masuk dengan jumlah 1, lalu kasir mengubahnya dengan tombol **+** dan **−**.
 - **Web baru mengenal huruf, belum isyarat kata.** Percakapan BISINDO memakai isyarat kata, jadi mengeja lebih lambat.
 - **Satu huruf yang salah membuat menu tidak ditemukan.** Pelanggan perlu menekan **Hapus**, lalu mengulang huruf itu.
+- **Belum semua sapaan dan kata pembuka dikenali.** PAK dan BU sama dengan awal PAKET dan BUNGKUS, jadi mudah tertukar. PERMISI dan ORDER memuat huruf R, yang paling sulit dibaca. Kata di luar daftar membuat menu tidak ditemukan.
 - **Layar masih perlu disentuh** untuk menambah menu, memilih jenisnya, dan mengirim pesanan.
 - **Angka hanya terbaca setelah `COMBO` atau `PAKET`, dari 1 sampai 4.** Huruf I juga mengangkat satu jari dan V dua jari. Karena itu web baru menghitung jari setelah salah satu kata itu dieja.
 - **Layar kasir harus dibuka di browser yang sama.** Belum bisa di HP atau komputer lain.
@@ -427,7 +433,7 @@ Pakai Google Chrome, izinkan kamera, dan pastikan tangan terlihat utuh di gambar
   - **G dan X belum stabil.** G kadang terbaca Q, I, atau J. X kadang terbaca K, G, atau C.
   - **M dan N paling sering tertukar** di foto test, karena bedanya hanya satu jari yang menempel di telapak.
 - **Prediksi kurang yakin kalau wajah ikut masuk gambar.** Foto training tidak berisi wajah, jadi model tidak pernah mempelajarinya. Karena itu web menutup wajah dengan warna abu-abu sebelum gambar dibaca. Pada 84 foto webcam yang sama, keyakinan rata-rata EfficientNetB0 naik dari 45% menjadi 79%. Modelnya sendiri tetap belum mengenal wajah, dan jari yang berada di depan wajah bisa ikut tertutup. Cara memperbaikinya: melatih ulang model dengan foto yang memuat wajah.
-- **Satu huruf butuh sekitar 2 sampai 3 detik.** Isyarat ditahan 1 detik supaya tidak salah baca, sisanya untuk mengganti bentuk tangan. Menu empat huruf seperti LEVI butuh sekitar 8 sampai 12 detik.
+- **Satu huruf butuh sekitar 2 sampai 3 detik.** Isyarat ditahan 1 detik supaya tidak salah baca, sisanya untuk mengganti bentuk tangan. Menu empat huruf seperti LEVI butuh sekitar 8 sampai 12 detik, dan MAS SAYA MAU LEVI (14 huruf) sekitar 30 sampai 40 detik.
 - **Uji webcam baru melibatkan satu orang**, di satu tempat, dengan cahaya biasa. Web belum dicoba oleh pelanggan Tuli.
 - **Bentuk isyarat BISINDO bisa berbeda antar daerah.** Model hanya belajar dari bentuk huruf di dataset ini.
 - **Model lebih sering salah pada gambar yang buram atau berbintik**, misalnya di ruangan gelap.

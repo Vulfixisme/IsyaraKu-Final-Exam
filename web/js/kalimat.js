@@ -3,7 +3,7 @@
  * Yang ditulis lebih dulu ditawarkan lebih dulu.
  */
 
-/** Kalimat pelanggan. Eja awalnya di Kasir (misalnya SAYA), pilih kalimatnya, lalu web mengucapkannya. */
+/** Kalimat pelanggan. Eja awalnya di halaman Pesan (misalnya SAYA), pilih kalimatnya, lalu web mengucapkannya. */
 export const CUSTOMER_SENTENCES = [
   // Memesan
   "Saya mau pesan",
@@ -44,20 +44,33 @@ export const CUSTOMER_SENTENCES = [
   "Tolong ulangi",
   "Tolong ditulis",
   "Maaf",
-  "Halo",
   "Terima kasih",
 ];
 
-/**
- * Kata pembuka yang boleh dieja sebelum nama menu atau COMBO, misalnya SAYA MAU LEVI.
- * Yang lebih panjang ditulis lebih dulu, karena yang pertama cocok yang dipakai.
- */
-export const ORDER_OPENINGS = [
-  "Saya mau pesan", "Saya mau beli", "Saya mau tambah", "Saya mau", "Saya pesan", "Saya beli",
-  "Mau pesan", "Mau beli", "Mau tambah", "Mau", "Pesan", "Beli", "Tambah", "Minta",
+/** Sapaan ke kasir. Boleh dieja sendiri, atau di depan kalimat dan nama menu, misalnya MAS SAYA MAU LEVI. */
+export const GREETINGS = ["Mas", "Mbak", "Kak", "Halo"];
+
+const SUBJECTS = ["Saya", "Aku", "Kami"];
+const WISHES = ["Mau", "Pengen", "Ingin"];
+const ACTIONS = ["Pesan", "Pesen", "Beli", "Tambah", "Nambah", "Minta"];
+
+/** Setiap kata pembuka sendiri-sendiri, untuk memisahkan ejaan yang menunya tidak ditemukan. */
+export const OPENING_WORDS = [...GREETINGS, ...SUBJECTS, ...WISHES, "Boleh", ...ACTIONS];
+
+/** "Mau pesan" ditulis sebelum "Mau", karena yang pertama cocok yang dipakai. */
+const REQUESTS = [
+  ...WISHES.flatMap((wish) => [...ACTIONS.map((action) => `${wish} ${action.toLowerCase()}`), wish]),
+  ...ACTIONS,
 ];
 
-/** Jawaban cepat kasir, menjadi tombol di Kasir dan di layar kasir. */
+/** Kata pembuka yang boleh dieja sebelum nama menu atau COMBO: "Saya mau", "Kami pengen pesan", "Nambah", dan seterusnya. */
+export const ORDER_OPENINGS = [
+  ...SUBJECTS.flatMap((subject) => REQUESTS.map((request) => `${subject} ${request.toLowerCase()}`)),
+  ...REQUESTS,
+  "Boleh minta",
+];
+
+/** Jawaban cepat kasir, menjadi tombol di halaman Pesan dan di layar kasir. */
 export const CASHIER_REPLIES = [
   "Mohon ditunggu",
   "Mau pesan apa?",

@@ -1,5 +1,5 @@
 /** Data menu, saran kata, dan perhitungan harga. */
-import { CUSTOMER_SENTENCES, ORDER_OPENINGS } from "./kalimat.js";
+import { CUSTOMER_SENTENCES, GREETINGS, OPENING_WORDS, ORDER_OPENINGS } from "./kalimat.js";
 
 const PACKAGE_WORDS = ["Combo", "Paket"]; // setelah kata ini dieja, kamera membaca nomor paket dari jumlah jari
 
@@ -18,46 +18,75 @@ export async function loadMenu() {
     ...items.flatMap((item) => (item.varian ?? []).map((variant) =>
       ({ text: `${item.nama} ${variant}`, item, variant }))),
     ...PACKAGE_WORDS.map((word) => ({ text: word, isPackage: true })),
-    ...CUSTOMER_SENTENCES.map((text) => ({ text, isSentence: true })), // diucapkan saja, tidak masuk pesanan
+    ...[...CUSTOMER_SENTENCES, ...GREETINGS].map((text) => ({ text, isSentence: true })), // diucapkan saja, tidak masuk pesanan
     ...vocab.words.map((word) => ({ text: word })),
   ];
   return { items, entries, packages: menu.paket, discountRate: menu.potongan_isyarat };
 }
 
 /**
- * Kalau ejaan diawali kata pembuka, kembalikan semua menu dengan pembuka itu di depannya:
- * "Saya mau Black", "Saya mau Levi", "Saya mau Combo", dan seterusnya. Selain itu, kembalikan daftar kosong.
+ * Semua yang bisa ditebak dari ejaan:
+ * 1. menu, kata paket, dan kalimat apa adanya;
+ * 2. menu dengan kata pembuka yang sudah dieja, misalnya "Saya mau Levi";
+ * 3. kata pembuka yang belum selesai dieja (isOpening), misalnya SAYAPENG menjadi "Saya pengen pesan";
+ * 4. semuanya lagi dengan sapaan yang sudah dieja, misalnya "Mas, saya mau Levi".
  */
-function withOpening(entries, typed) {
+function candidates(entries, typed) {
   const opening = ORDER_OPENINGS.find((text) => typed.startsWith(normalize(text)) && typed !== normalize(text));
-  if (!opening) return [];
-  return entries.filter((entry) => !entry.isSentence)
-    .map((entry) => ({ ...entry, text: `${opening} ${entry.text}`, hasOpening: true }));
+  const greeting = GREETINGS.find((text) => typed.startsWith(normalize(text)));
+  const list = [...entries];
+  if (opening) {
+    list.push(...entries.filter((entry) => !entry.isSentence)
+      .map((entry) => ({ ...entry, text: `${opening} ${entry.text}`, hasOpening: true })));
+  }
+  list.push(...ORDER_OPENINGS.map((text) => ({ text, isSentence: true, hasOpening: true, isOpening: true })));
+  if (greeting) {
+    const rest = typed.slice(normalize(greeting).length);
+    list.push(...candidates(entries, rest)
+      .filter((entry) => rest || entry.isSentence) // baru sapaannya: tawarkan kalimat, belum menu
+      .map((entry) => {
+        const text = entry.isSentence || entry.hasOpening ? entry.text[0].toLowerCase() + entry.text.slice(1) : entry.text;
+        return { ...entry, text: `${greeting}, ${text}`, hasOpening: true };
+      }));
+  }
+  return list;
+}
+
+/** Pisahkan kata pembuka walaupun menunya tidak ditemukan: "MASSAYAMAULEBI" menjadi "MAS SAYA MAU LEBI". */
+export function splitOpening(spelling) {
+  const words = [];
+  let rest = spelling;
+  let word;
+  while ((word = OPENING_WORDS.find((text) => rest.startsWith(text.toUpperCase())))) {
+    words.push(word.toUpperCase());
+    rest = rest.slice(word.length).trimStart();
+  }
+  return [...words, rest].filter(Boolean).join(" ");
 }
 
 /**
  * Saran untuk ejaan. Yang persis sama didahulukan, lalu yang awalannya cocok,
  * lalu yang salah satu katanya cocok (ejaan "LATTE" menyarankan "Aren Latte").
- * Menu dengan kata pembuka paling akhir, supaya kalimat seperti "Saya mau tanya" tetap ditawarkan lebih dulu.
+ * Yang memakai kata pembuka atau sapaan paling akhir, supaya kalimat seperti "Saya mau tanya" tetap ditawarkan lebih dulu.
  */
 export function suggest(entries, spelling, limit = 3) {
   const typed = normalize(spelling);
   if (!typed) return [];
   const startsWith = (words) => normalize(words.join("")).startsWith(typed);
   const exact = [], first = [], second = [];
-  for (const entry of [...entries, ...withOpening(entries, typed)]) {
+  for (const entry of candidates(entries, typed)) {
     const words = entry.text.split(" ");
-    if (normalize(entry.text) === typed) exact.push(entry);
-    else if (startsWith(words) && !entry.hasOpening) first.push(entry);
-    else if (words.some((_, i) => startsWith(words.slice(i)))) second.push(entry);
+    if (normalize(entry.text) === typed && !entry.isOpening) exact.push(entry);
+    else if (startsWith(words)) (entry.hasOpening ? second : first).push(entry);
+    else if (!entry.isOpening && words.some((_, i) => startsWith(words.slice(i)))) second.push(entry);
   }
   return [...exact, ...first, ...second].slice(0, limit);
 }
 
-/** Entri yang namanya persis sama dengan ejaan (boleh diawali kata pembuka), atau undefined. */
+/** Entri yang namanya persis sama dengan ejaan (boleh diawali sapaan dan kata pembuka), atau undefined. */
 export function findExact(entries, spelling) {
   const typed = normalize(spelling);
-  return [...entries, ...withOpening(entries, typed)].find((entry) => typed && normalize(entry.text) === typed);
+  return candidates(entries, typed).find((entry) => typed && !entry.isOpening && normalize(entry.text) === typed);
 }
 
 export function calculate(order, discountRate) {

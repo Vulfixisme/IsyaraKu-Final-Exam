@@ -6,7 +6,7 @@
 import { createReplyControls } from "./balasan.js";
 import { MIN_CONFIDENCE, createHoldTracker, setupModelSelect, startDetector } from "./detector.js";
 import { slideIn } from "./gerak.js";
-import { calculate, findExact, loadMenu, rupiah, suggest } from "./menu.js";
+import { calculate, findExact, loadMenu, rupiah, splitOpening, suggest } from "./menu.js";
 import { hasIndonesianVoice, listenSpeaking, speak } from "./suara.js";
 
 const HAND_DOWN_MS = 1500; // tangan turun selama ini berarti kata selesai
@@ -157,13 +157,13 @@ function splitGuess(name) {
 /** Huruf yang sudah masuk, dengan spasi dari kalimat atau menu yang cocok: "SAYAMAU" menjadi "SAYA MAU". */
 function typedText() {
   const [best] = suggest(menu.entries, spelling);
-  return best ? splitGuess(best.text)[1].toUpperCase() : spelling;
+  return best ? splitGuess(best.text)[1].toUpperCase() : splitOpening(spelling);
 }
 
 /** Huruf yang sudah masuk hitam (<b>), sisa tebakan abu-abu (<span>). Kalau tidak ada tebakan, tulis ejaannya saja. */
 function showSpelling(guess, hasNewLetter) {
-  const name = guess ?? spelling;
-  const [before, typed] = guess ? splitGuess(guess) : ["", spelling];
+  const name = guess ?? splitOpening(spelling);
+  const [before, typed] = guess ? splitGuess(guess) : ["", name];
   const end = before.length + typed.length; // huruf sebelum posisi ini sudah dieja
   const parts = [[0, before.length, "span"], [before.length, end - 1, "b"], [end - 1, end, "b"], [end, name.length, "span"]];
   const words = name ? name.split(" ") : [];
