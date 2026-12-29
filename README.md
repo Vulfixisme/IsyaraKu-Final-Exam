@@ -420,6 +420,7 @@ Pakai Google Chrome, izinkan kamera, dan pastikan tangan terlihat utuh di gambar
 - **Jumlah porsi belum bisa diisyaratkan.** Setiap menu masuk dengan jumlah 1, lalu kasir mengubahnya dengan tombol **+** dan **−**.
 - **Web baru mengenal huruf, belum isyarat kata.** Percakapan BISINDO memakai isyarat kata, jadi mengeja lebih lambat.
 - **Satu huruf yang salah membuat menu tidak ditemukan.** Pelanggan perlu menekan **Hapus**, lalu mengulang huruf itu.
+- **Huruf yang sama berurutan perlu jeda.** Contohnya S di MAS SAYA dan T di LATTE. Turunkan tangan sekitar 1 detik, lalu tunjukkan huruf itu lagi. Tanpa jeda, web hanya mencatat satu huruf. Kalau tangan turun lebih lama, web mengucapkan "Mas" dulu, tetapi ejaannya tetap bisa dilanjutkan.
 - **Belum semua sapaan dan kata pembuka dikenali.** PAK dan BU sama dengan awal PAKET dan BUNGKUS, jadi mudah tertukar. PERMISI dan ORDER memuat huruf R, yang paling sulit dibaca. Kata di luar daftar membuat menu tidak ditemukan.
 - **Layar masih perlu disentuh** untuk menambah menu, memilih jenisnya, dan mengirim pesanan.
 - **Angka hanya terbaca setelah `COMBO` atau `PAKET`, dari 1 sampai 4.** Huruf I juga mengangkat satu jari dan V dua jari. Karena itu web baru menghitung jari setelah salah satu kata itu dieja.
