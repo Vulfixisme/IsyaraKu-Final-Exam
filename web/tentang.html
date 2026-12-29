@@ -22,6 +22,7 @@
       <p>IsyaraKu membaca 26 huruf BISINDO dari kamera, menyusunnya menjadi pesanan, lalu mengucapkannya untuk kasir.</p>
       <nav class="contents" aria-label="Isi halaman">
         <a href="#pemakaian">Cara pemakaian</a>
+        <a href="#kalimat">Kalimat</a>
         <a href="#tahapan">Tahapan pembuatan</a>
         <a href="#grafik">Grafik pelatihan</a>
         <a href="#hasil">Hasil</a>
@@ -58,6 +59,76 @@
           <h3>Mengganti model</h3>
           <p>Buka <b>Pengaturan kamera</b> di halaman Pesan atau Belajar, lalu pilih EfficientNetB0, MobileNetV2, atau CNN custom.</p>
         </div>
+      </div>
+    </section>
+
+    <section id="kalimat" aria-labelledby="h-phrases">
+      <h2 id="h-phrases">Kalimat</h2>
+      <div>
+        <p>Eja huruf di kiri, lalu turunkan tangan. Web mengucapkan kalimat di kanan.</p>
+        <!-- Isinya sama dengan CUSTOMER_SENTENCES di js/kalimat.js. Huruf di kiri adalah awal kalimat yang cukup untuk menebaknya. -->
+        <div class="halves">
+        <div>
+          <h3>Memesan</h3>
+          <dl class="phrases">
+            <dt>SAYA</dt><dd>Saya mau pesan</dd>
+            <dt>SAYAMAUT</dt><dd>Saya mau tanya</dd>
+            <dt>SAYAMAUB</dt><dd>Saya mau bayar</dd>
+            <dt>SAYAMAUTAM</dt><dd>Saya mau tambah pesanan</dd>
+            <dt>SAYAMAUG</dt><dd>Saya mau ganti pesanan</dd>
+            <dt>SAYAMAUBAT</dt><dd>Saya mau batalkan pesanan</dd>
+            <dt>SAYAT</dt><dd>Saya Tuli, tolong jawab lewat tulisan</dd>
+            <dt>ITUS</dt><dd>Itu saja</dd>
+          </dl>
+          <h3>Setelah memesan</h3>
+          <dl class="phrases">
+            <dt>PESA</dt><dd>Pesanan saya sudah jadi?</dd>
+            <dt>PESANANSAYASA</dt><dd>Pesanan saya salah</dd>
+            <dt>PESANANSAYAB</dt><dd>Pesanan saya belum datang</dd>
+            <dt>MINT</dt><dd>Minta tisu</dd>
+            <dt>MINTAS</dt><dd>Minta sendok</dd>
+            <dt>MINTAST</dt><dd>Minta struk</dd>
+          </dl>
+        </div>
+        <div>
+          <h3>Bertanya</h3>
+          <dl class="phrases">
+            <dt>BERAPA</dt><dd>Berapa</dd>
+            <dt>BERAPAT</dt><dd>Berapa totalnya?</dd>
+            <dt>BERAPAH</dt><dd>Berapa harganya?</dd>
+            <dt>BERAPAL</dt><dd>Berapa lama?</dd>
+            <dt>ADAM</dt><dd>Ada menu yang tidak manis?</dd>
+            <dt>ADAP</dt><dd>Ada promo?</dd>
+            <dt>APAY</dt><dd>Apa yang paling laris?</dd>
+            <dt>BISA</dt><dd>Bisa bayar pakai QRIS?</dd>
+            <dt>BISAD</dt><dd>Bisa dibungkus?</dd>
+            <dt>DIMA</dt><dd>Di mana toiletnya?</dd>
+            <dt>DIMANAS</dt><dd>Di mana saya bisa duduk?</dd>
+            <dt>KATA</dt><dd>Kata sandi WiFi apa?</dd>
+          </dl>
+          <h3>Menjawab kasir</h3>
+          <dl class="phrases">
+            <dt>DENGAN</dt><dd>Dengan</dd>
+            <dt>YA</dt><dd>Ya</dd>
+            <dt>YABE</dt><dd>Ya, benar</dd>
+            <dt>TIDAK</dt><dd>Tidak</dd>
+            <dt>TIDAKJ</dt><dd>Tidak jadi</dd>
+            <dt>TOLONG</dt><dd>Tolong</dd>
+            <dt>TOLONGU</dt><dd>Tolong ulangi</dd>
+            <dt>TOLONGD</dt><dd>Tolong ditulis</dd>
+            <dt>MAAF</dt><dd>Maaf</dd>
+            <dt>TERI</dt><dd>Terima kasih</dd>
+          </dl>
+        </div>
+        </div>
+        <h3>Kata lain</h3>
+        <ul>
+          <li>Sapaan: MAS, MBAK, KAK, HALO.</li>
+          <li>Kata pembuka sebelum nama menu: SAYA, AKU, KAMI, lalu MAU, PENGEN, INGIN, lalu PESAN, BELI, TAMBAH, NAMBAH, MINTA. Contohnya MAS SAYA MAU LEVI.</li>
+          <li>Catatan pesanan: PANAS, ES, DINGIN, KURANG MANIS, TANPA GULA, TANPA ES, ES SEDIKIT, BUNGKUS, MINUM DI SINI, SEDOTAN, TUNAI, QRIS.</li>
+          <li>Kalimat yang mirip tampil di layar dan bisa ditekan, misalnya "Ada menu yang tidak pedas?".</li>
+          <li>Kata di luar daftar dieja lengkap, misalnya DENGAN lalu BUDI.</li>
+        </ul>
       </div>
     </section>
 

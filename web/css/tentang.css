@@ -15,6 +15,10 @@
 .about-page .footer { padding-top: 48px; }
 .halves { display: grid; gap: 32px 48px; }
 .stages b { display: block; }
+.phrases { display: grid; grid-template-columns: 160px 1fr; gap: 6px 16px; margin: 0 0 28px; } /* ejaan di kiri, kalimat di kanan */
+.phrases dt { font-weight: 700; }
+.phrases dd { margin: 0; font: inherit; text-align: left; white-space: normal; } /* dd di style.css untuk harga */
+#kalimat p { margin-bottom: 16px; }
 
 /* Grafik. Train cokelat, validation hitam. */
 .chart-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 32px; margin-bottom: 12px; }

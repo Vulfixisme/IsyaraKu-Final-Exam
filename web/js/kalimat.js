@@ -36,6 +36,7 @@ export const CUSTOMER_SENTENCES = [
   "Minta sendok",
   "Minta struk",
   // Menjawab kasir
+  "Dengan", // lalu eja nama, misalnya DENGAN BUDI
   "Ya",
   "Ya, benar",
   "Tidak",
