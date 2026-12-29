@@ -43,7 +43,7 @@ a.btn { display: inline-flex; align-items: center; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; margin-top: 4px; }
 
 /* Satu tombol utama pada satu waktu. Kalau tombol utamanya berganti, JS memilihnya lewat data-main di <body>. */
-.primary, [data-main="start"] #btn-start:enabled, [data-main="add"] .suggestion:first-child, [data-main="send"] #btn-send,
+.primary, #btn-start:disabled, [data-main="start"] #btn-start:enabled, [data-main="add"] .suggestion:first-child, [data-main="send"] #btn-send,
 [data-main="next"] #btn-next, [data-main="test"] #btn-test:enabled, [data-main="discount"] #btn-discount, [data-main="reply"] [data-mic] {
   min-height: 56px; padding: 0 24px; border-radius: 28px; background: var(--main); color: var(--main-text); font-size: 22px; font-weight: 700; text-decoration: none;
   &:hover { background: color-mix(in srgb, var(--main), #000 8%); } /* sedikit lebih gelap saat disorot */
@@ -83,6 +83,11 @@ html:has(.sticky) { scroll-padding-top: 68px; } /* yang difokus tidak tertutup n
 .camera .crop { display: none; } /* gambar yang dibaca model tidak ditampilkan ke pengguna */
 #overlay { filter: grayscale(1) brightness(2); } /* detector.js menggambar titik tangan berwarna jingga, di sini menjadi putih */
 #btn-start { position: absolute; inset: 34% 0 0; width: max-content; height: max-content; margin: auto; font-size: 22px; }
+/* Kamera dan model sedang dimuat: tombolnya nonaktif, dan lingkaran kecil berputar di samping tulisannya. */
+#btn-start:disabled { display: flex; align-items: center; gap: 12px; font-size: min(22px, 6vw); } /* mengecil di HP yang sangat sempit */
+#btn-start:disabled::before { content: ""; width: 28px; height: 28px; border: 5px solid rgb(122 98 83 / 0.3); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+.camera:has(#btn-start:not([hidden])) video { opacity: 0; } /* sebelum kamera menyala, browser HP menggambar tombol putar di video yang kosong */
 
 /* Huruf yang terbaca: lingkaran hitam, cincin putihnya terisi selama isyarat ditahan. */
 .reading { position: absolute; top: 16px; left: 16px; display: grid; place-items: center; width: 88px; height: 88px; border-radius: 50%; background: var(--black); color: #fff; transition: opacity 0.2s; }
@@ -122,6 +127,8 @@ body:not([data-main="stop"]) .reading:has(.letter:empty) { opacity: 0; transitio
 }
 
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } } /* gerak.js juga memeriksa pilihan ini */
+@media (prefers-reduced-motion: reduce) { #btn-start:disabled::before { animation: blink 2s ease-in-out infinite !important; } } /* tanpa putaran, lingkarannya meredup lalu terang */
+@keyframes blink { 50% { opacity: 0.3; } }
 
 /* Beranda: kalimat besar dan satu tombol, lalu daftar menu */
 .home-intro { display: grid; gap: 16px 40px; padding: 20px var(--side) 40px; border-bottom-right-radius: 72px; } /* sudutnya sama dengan kamera */
