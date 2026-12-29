@@ -68,10 +68,9 @@
 .models p { margin-bottom: 12px; }
 .models p b { display: block; }
 
-.mixups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 12px; margin-bottom: 12px; } /* foto huruf yang tertukar */
-.mixups figure { margin: 0; }
-.mixups img { display: block; width: 100%; height: auto; margin-bottom: 8px; }
-.mixups b { display: block; font-size: 24px; }
+.hardest { display: grid; grid-template-columns: 140px 1fr; align-items: center; gap: 20px; max-width: 600px; margin: 0; } /* foto huruf R */
+.hardest img { display: block; width: 100%; height: auto; }
+.hardest b { display: block; font-size: 32px; line-height: 1.1; }
 
 .heatmaps { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; margin-top: 16px; }
 .heatmaps figure { margin: 0; }
@@ -85,7 +84,7 @@
   .models { grid-template-columns: repeat(3, 1fr); gap: 32px; }
   .criteria { font-size: inherit; }
   .criteria tr > :first-child { width: 20%; }
-  .mixups { grid-template-columns: repeat(5, 1fr); }
+  .hardest { grid-template-columns: 200px 1fr; }
 }
 @media (min-width: 1000px) {
   .about-intro { padding-bottom: 40px; border-bottom-right-radius: 120px; }

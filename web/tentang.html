@@ -270,15 +270,11 @@
           <li><b>EfficientNetB0 paling akurat,</b> jadi web memakainya sebagai pilihan awal. MobileNetV2 hanya terpaut 5 foto dan ukurannya sekitar setengahnya.</li>
           <li><b>M dan N paling sering tertukar,</b> karena bedanya hanya dua atau tiga jari yang menempel di telapak.</li>
         </ul>
-        <h3>Huruf yang sering tertukar</h3>
-        <div class="mixups">
-          <figure><img src="assets/huruf/R.jpg" alt="Isyarat huruf R: satu tangan, telunjuk melengkung di atas jempol." width="400" height="400" loading="lazy"><figcaption><b>R</b> Paling sulit dibaca di webcam</figcaption></figure>
-          <figure><img src="assets/huruf/L.jpg" alt="Isyarat huruf L: telunjuk tegak, jempol ke samping." width="400" height="400" loading="lazy"><figcaption><b>L</b> 5 foto R terbaca L</figcaption></figure>
-          <figure><img src="assets/huruf/O.jpg" alt="Isyarat huruf O: telunjuk dan jempol membentuk lingkaran, tiga jari lain tegak." width="400" height="400" loading="lazy"><figcaption><b>O</b> 4 foto R terbaca O</figcaption></figure>
-          <figure><img src="assets/huruf/N.jpg" alt="Isyarat huruf N: dua jari menempel di telapak tangan yang terbuka." width="400" height="400" loading="lazy"><figcaption><b>N</b> 12 foto N terbaca M</figcaption></figure>
-          <figure><img src="assets/huruf/M.jpg" alt="Isyarat huruf M: tiga jari menempel di telapak tangan yang terbuka." width="400" height="400" loading="lazy"><figcaption><b>M</b> 8 foto M terbaca N</figcaption></figure>
-        </div>
-        <p class="note">Jumlah dari ketiga model pada 650 foto test.</p>
+        <h3>Huruf yang paling sulit di webcam</h3>
+        <figure class="hardest">
+          <img src="assets/huruf/R.jpg" alt="Isyarat huruf R: satu tangan, telunjuk melengkung di atas jempol." width="400" height="400" loading="lazy">
+          <figcaption><b>R</b> Keyakinan EfficientNetB0 untuk R di bawah 50%, jadi hurufnya bisa tidak tampil. Di foto test, R paling sering terbaca L (5 kali) dan O (4 kali), dihitung dari ketiga model.</figcaption>
+        </figure>
       </div>
     </section>
 
